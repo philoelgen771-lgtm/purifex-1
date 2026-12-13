@@ -425,6 +425,12 @@ footer{background:var(--deep);color:rgba(255,255,255,.6);padding:52px 0 24px;}
 .fbot{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:rgba(255,255,255,.4);}
 @media(max-width:820px){.fgrid{grid-template-columns:1fr 1fr;}}
 .vl a:hover{text-decoration:underline;}
+
+/* product photos */
+.cc{padding:0 0 22px;overflow:hidden}.cc .cimg{height:170px;background-size:190% auto;background-repeat:no-repeat;margin-bottom:18px}.cc>*:not(.cimg){margin-left:26px;margin-right:26px}.cc .ic{display:none}
+.pimg{aspect-ratio:1/1;border-radius:12px;overflow:hidden;margin:-6px -6px 14px;background:#EFEAE2}.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pimg.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#F4EFE7}.pimg.ph img{width:70px;height:auto;opacity:.35}.pimg.ph span{font-size:12.5px;color:#8a8070}
+@media(max-width:560px){.pgrid{grid-template-columns:1fr 1fr !important;gap:10px}.pcard{padding:11px}.pimg{margin:-3px -3px 10px}.pcard .pname{font-size:13.5px;line-height:1.45}.pcard .addb{font-size:12.5px;padding:8px 6px}}
 </style>
 <script type="application/ld+json">
 {
@@ -838,6 +844,110 @@ footer{background:var(--deep);color:rgba(255,255,255,.6);padding:52px 0 24px;}
 <div class="toast" id="toast"><i class="ti ti-circle-check"></i><span id="tmsg"></span></div>
 
 <script>
+/* ══════ PRODUCT PHOTOS ══════ */
+const PIMG_RULES=[
+ [/كيس باسكت|رابش/,'garbage'],
+ [/لاندري/,'laundry'],
+ [/لزق ذاتي/,'zip'],
+ [/سليبر/,'slippers'],
+ [/كيس حليب|أكياس نايلون/,'laundry'],
+ [/شنط|صديقة للبيئة/,'tshirt'],
+ [/راك خضار/,'bag_roll'],
+ [/أمبولة/,'amen'],
+ [/مجموعة حلاقة|مجموعة أسنان/,'kits'],
+ [/ليفة حمام/,'bath_puff'],
+ [/كمامة/,'mask'],
+ [/كحول/,'bottle'],
+ [/شمع صاروخ/,'taper'],
+ [/شمع خام/,'wax_block'],
+ [/شمع معدني/,'tealight'],
+ [/خلة ديكوريشن|خلة أشكال/,'deco_picks'],
+ [/توك شيف/,'toque'],
+ [/فشار/,'popcorn_box'],
+ [/كفر هيد/,'head_cover'],
+ [/ورق تواليت/,'toilet'],
+ [/فلتر قهوة/,'filters'],
+ [/كلينكس/,'tissue'],
+ [/مناديل/,'napkins'],
+ [/رول مطبخ/,'kroll'],
+ [/ورق تصوير/,'copy_paper'],
+ [/سي فولد/,'cfold'],
+ [/استرنو/,'sterno'],
+ [/ورق زبدة/,'butter_paper'],
+ [/سلوفان|رول بلاستيك/,'cling'],
+ [/سكينة حلواني/,'cake_knife'],
+ [/سكر/,'sachets'],
+ [/ملح|فلفل|كريمر/,'carton'],
+ [/قواعد تورتة/,'cake_board'],
+ [/دانتال/,'doily'],
+ [/كاستا|كب كيك/,'cupcake'],
+ [/رول ألمنيوم/,'foil'],
+ [/غطاء 190/,'lid_clear'],
+ [/طبق سلفر|غطاء طبق سلفر/,'foil_tray'],
+ [/غسول/,'pump'],
+ [/فوم/,'foam'],
+ [/خلة مغلفة|خلة عادة/,'toothpicks'],
+ [/عصا أكل صيني/,'chopsticks'],
+ [/شيش كباب/,'skewers'],
+ [/بيتزا/,'pizza'],
+ [/ظرف ساندوتش/,'paper_bag'],
+ [/لي شيشة/,'shisha_hose'],
+ [/كوفير خشب/,'wood_cutlery'],
+ [/كوفير/,'cutlery_set'],
+ [/كوستر/,'coaster'],
+ [/دوبارة/,'twine'],
+ [/ميكروويف/,'container'],
+ [/بكر لف هدايا/,'ribbon_roll'],
+ [/شاليموة/,'straws'],
+ [/قالب عصير/,'clear_cups'],
+ [/استيلر/,'stirrers'],
+ [/معلقة خشب|معالق كبيرة خشب/,'wood_cutlery'],
+ [/كوب حكيم|كوب شوب|كوب بلاستيك|كوب المشرق|مومبية/,'clear_cups'],
+ [/علبة كشري/,'container_round'],
+ [/آيس كريم/,'ice_cream_cup'],
+ [/غطاء كوب/,'cup_lid'],
+ [/كوب/,'paper_cup'],
+ [/معلقة|شوكة|سكينة/,'plastic_cutlery'],
+ [/بخاخة/,'spray_clear'],
+ [/جوانتي/,'gloves'],
+ [/حذاء/,'boots'],
+ [/شماعة/,'hanger'],
+ [/مساحة زجاج/,'squeegee_glass'],
+ [/مساحة/,'squeegee'],
+ [/مكنسة/,'broom'],
+ [/جاروف/,'dustpan'],
+ [/فرشة تواليت/,'toilet_brush'],
+ [/فرشة/,'brush'],
+ [/جردل موب/,'mop_bucket'],
+ [/جردل/,'bucket'],
+ [/يد زان|يد معدن/,'handle'],
+ [/غيار موب/,'mop'],
+ [/باسكت استانلس/,'pedal_bin'],
+ [/سلة مهملات|باسكت أبيض|باسكت معدن/,'basket'],
+ [/وحدة فصل|صندوق فصل/,'sort_bins'],
+ [/بالة تخزين/,'pallet'],
+ [/أخضر/,'wheelie_green'],
+ [/رمادي/,'wheelie_grey'],
+ [/زبالة|صندوق قمامة|صندوق جمع/,'wheelie_black'],
+ [/غسول|جل مطهر|معقم/,'pump'],
+ [/منظف زجاج|ملمع زجاج|جلانس|بلة زجاج|منظف رخام|مزيل|منظف مطهر للحمامات|منظف مطهر/,'spray'],
+ [/ملمع أخشاب|سائل ملمع|ملمع جلود/,'aerosol'],
+ [/معطر جو|بيروسول|راجون|معطر ماكينة/,'aerosol'],
+ [/منظف أطباق|صابون سائل|صابون أنتيكا/,'gallon'],
+ [/كريم ملمع|ميرو/,'tin'],
+ [/كلوركس|كلور/,'bleach'],
+ [/الاير/,'powder_box'],
+ [/برسيل|داوني/,'det_bottle'],
+ [/صابون قطع|صابون لوكس/,'soap'],
+ [/أفروزو|ليفة سلك|سلك/,'steel_wool'],
+ [/ليفة/,'sponges'],
+ [/فوطة|مايكروفايبر|ميكروفايبر/,'cloth'],
+ [/لباد/,'floor_pad'],
+ [/مريلة/,'apron'],
+ [/ديتول|رينول|معطر أرضيات|فينيك|ريد|سائل معطر|مستحلب/,'bottle']
+];
+function pimg(name){for(const [re,t] of PIMG_RULES){if(re.test(name))return 'products/'+t+'.jpg';}return null;}
+const CIMG={bags:['cats/bags-paper.jpg','10% 40%'],kitchen:['cats/kitchen.jpg','30% 45%'],beverage:['cats/bags-paper.jpg','75% 40%'],decor:['cats/kitchen.jpg','95% 50%'],candles:['cats/rooms.jpg','85% 35%'],cleaning:['cats/cleaning.jpg','40% 40%']};
 /* ══════ CATEGORIES ══════ */
 const CATS=[
  {id:'bags',ar:'أكياس البلاستيك بجميع أنواعها',en:'All Types of Plastic Bags',ic:'ti-shopping-bag',dar:'حلول تغليف لكل احتياج',den:'Packaging solutions for every need'},
@@ -1132,7 +1242,8 @@ function renderCats(){
   const en=lang==='en';
   $('catGrid').innerHTML=CATS.map(c=>{
     const n=P.filter(p=>p[0]===c.id).length;
-    return '<div class="cc" data-go="'+c.id+'" role="button" tabindex="0"><div class="ic"><i class="ti '+c.ic+'"></i></div>'
+    const im=CIMG[c.id];
+    return '<div class="cc" data-go="'+c.id+'" role="button" tabindex="0">'+(im?'<div class="cimg" style="background-image:url('+im[0]+');background-position:'+im[1]+'"></div>':'')+'<div class="ic"><i class="ti '+c.ic+'"></i></div>'
       +'<h4>'+(en?c.en:c.ar)+'</h4><span class="en">'+(en?c.ar:c.en)+'</span>'
       +'<p class="d">'+(en?c.den:c.dar)+'</p>'
       +'<span class="cnt"><span class="num">'+n+'</span> '+(en?'items':'صنف')+'</span></div>';
@@ -1178,7 +1289,8 @@ function render(reset){
     const ctrl=q>0
       ?'<div class="step"><button data-d="'+id+'" aria-label="-">−</button><span class="num">'+q+'</span><button data-u="'+id+'" aria-label="+">+</button></div>'
       :'<button class="btn addb" data-u="'+id+'"><i class="ti ti-plus"></i> '+(lang==='en'?'Add to request':'أضف للطلب')+'</button>';
-    return '<div class="pcard'+(q?' has':'')+'"><div class="pcat">'+catName(cat(p[0]))+'</div>'
+    const ph=pimg(p[2]);
+    return '<div class="pcard'+(q?' has':'')+'">'+(ph?'<div class="pimg"><img src="'+ph+'" alt="'+p[2].replace(/"/g,'&quot;')+'" loading="lazy" width="320" height="320"></div>':'<div class="pimg ph"><img src="el-sherif-logo-nav.webp" alt=""><span>'+(lang==='en'?'Photo coming soon':'الصورة قريبًا')+'</span></div>')+'<div class="pcat">'+catName(cat(p[0]))+'</div>'
       +'<div class="pname">'+p[2]+'</div><span class="punit">'+p[3]+'</span>'
       +'<div class="pfoot">'+ctrl+'</div></div>';
   }).join('');
