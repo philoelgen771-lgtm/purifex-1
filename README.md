@@ -8,7 +8,7 @@ Website for El Sherif Supplies, hospitality supplies for hotels, restaurants and
 - Arabic / English catalog of 378 items in 6 categories (data from Supabase).
 - **No prices are shown.** Customers build a request list and send a **quote request**; the sales team replies with prices.
 - Contact form for custom quotes (saved as leads).
-- Branches: Cairo head office (Gesr El Suez), Downtown Cairo, Sharm El Sheikh, Hurghada, Marsa Alam — plus our own factories.
+- Branches: Cairo head office (Gesr El Suez), Downtown Cairo, Suez (new, Dec 2026), Sharm El Sheikh, Hurghada, Marsa Alam — plus our own factories.
 
 ## Files
 | File | Purpose |
