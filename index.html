@@ -292,7 +292,7 @@ html[dir=ltr] .hero-art{transform:scaleX(-1);}
 .factory p{color:rgba(255,255,255,.75);font-size:15px;max-width:700px;}
 .bnote{margin-top:20px;font-size:13.5px;color:var(--muted);text-align:center;}
 @media(max-width:1000px){.bgrid{grid-template-columns:repeat(3,1fr);}}
-@media(max-width:620px){.bgrid{grid-template-columns:1fr 1fr;}.bc.hq{grid-column:1/-1;}.factory{flex-direction:column;text-align:center;padding:28px 22px;}}
+@media(max-width:620px){.bgrid{grid-template-columns:1fr 1fr;}.bc.hq{grid-column:1/-1;}.bgrid .bc:last-child:nth-child(even){grid-column:1/-1;}.factory{flex-direction:column;text-align:center;padding:28px 22px;}}
 
 /* ── AUDIENCE ── */
 .aud{padding:70px 0;background:var(--paper);}
