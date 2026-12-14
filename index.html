@@ -471,6 +471,9 @@ html,body{overflow-x:clip}
 .rtot .big b{font-family:'Cairo',sans-serif;font-size:21px;color:var(--accent-d)}.rtot em{font-style:normal;align-self:flex-start;background:#FFF4E5;color:#7A4A00;border-radius:99px;padding:3px 10px;font-size:12.5px}
 .rbtns{display:flex;flex-direction:column;gap:10px}.rwa{background:#1E7A46;color:#fff;justify-content:center}.rcall{border:1.5px solid var(--line);justify-content:center}
 @media print{body *{visibility:hidden}#rcpt,#rcpt *{visibility:visible}#rcpt{position:absolute;inset:0}.rbtns,.xbtn{display:none!important}}
+html{color-scheme:light}
+select{color:#12243D;background-color:#fff}
+select option{color:#12243D;background:#fff}
 </style>
 <script type="application/ld+json">
 {
@@ -771,6 +774,8 @@ html,body{overflow-x:clip}
           <div><label class="fl" for="fPerson" data-i="f2">مسؤول المشتريات</label><input class="fi" id="fPerson" type="text" data-ph="الاسم" placeholder="الاسم"></div>
           <div><label class="fl" for="fPhone" data-i="f3">رقم الهاتف</label><input class="fi" id="fPhone" type="tel" placeholder="01xx xxx xxxx"></div>
         </div>
+        <label class="fl" for="fBranch" data-i="fbr">أقرب فرع ليك</label>
+        <select class="fi" id="fBranch"><option value="cairo">القاهرة</option><option value="suez">السويس</option><option value="sharm">شرم الشيخ</option><option value="hurghada">الغردقة</option><option value="marsa">مرسى علم</option></select>
         <label class="fl" for="fMsg" data-i="f4">تفاصيل الطلب</label>
         <textarea id="fMsg" data-ph="الأصناف والكميات المطلوبة..." placeholder="الأصناف والكميات المطلوبة..."></textarea>
         <button class="btn btn-accent" style="width:100%;margin-top:16px;" id="fSend" data-i="f5">إرسال الطلب</button>
@@ -1085,7 +1090,7 @@ const EN={
  t3h:'Own fleet and warehouse team',t3p:'Our trucks and our people — we control timing and urgent orders.',
  t4h:'Recurring supply & contracts',t4p:'Weekly or monthly schedules and annual contracts — talk to the sales team.',
  eb_br:'Branches & factories',br_h:'Close to you, wherever you are',br_p:'Branches in Cairo, Suez, Sharm El Sheikh, Hurghada and Marsa Alam — and our own factories behind every delivery.',
- b_hq:'Head office',b1:'Cairo',b1s:'Gesr El Suez',b2:'Cairo',b2s:'Downtown branch',b3:'Sharm El Sheikh',b4:'Hurghada',b5:'Marsa Alam',b_br1:'South Sinai branch',b_br2:'Red Sea branch',b_br3:'Red Sea branch',b6:'Suez',b_go:'Order from this branch',myord:'My orders',b_br4:'New · retail & wholesale · cash',
+ b_hq:'Head office',b1:'Cairo',b1s:'Gesr El Suez',b2:'Cairo',b2s:'Downtown branch',b3:'Sharm El Sheikh',b4:'Hurghada',b5:'Marsa Alam',b_br1:'South Sinai branch',b_br2:'Red Sea branch',b_br3:'Red Sea branch',b6:'Suez',b_go:'Order from this branch',fbr:'Nearest branch',myord:'My orders',b_br4:'New · retail & wholesale · cash',
  fac_h:'Our own factories',fac_p:'We own our factories, so we control quality, quantities and lead times at the source — which makes our commitment to customers stronger.',
  bnote:'To get the address of any branch or to visit, call us on 01227342967',
  eb4:'Who we supply',ah:'From major hotels to the café down the street',
@@ -1552,7 +1557,8 @@ function showReceipt(o){
   $('rx').onclick=closeM; $('rBack').onclick=()=>{closeM();goTo('catalog');}; $('rPrint').onclick=()=>window.print();
 }
 
-document.querySelectorAll('[data-br]').forEach(bt=>bt.onclick=()=>{const b=BRANCHES.find(x=>x.id===bt.dataset.br);try{localStorage.setItem('sh_branch',b.id);}catch(e){}goTo('catalog');toast((lang==='en'?'Your order will go to ':'طلبك هيروح لفرع ')+(lang==='en'?b.en:b.ar));});
+document.querySelectorAll('[data-br]').forEach(bt=>bt.onclick=()=>{const b=BRANCHES.find(x=>x.id===bt.dataset.br);try{localStorage.setItem('sh_branch',b.id);}catch(e){}try{$('fBranch').value=b.id;}catch(e){}goTo('catalog');toast((lang==='en'?'Your order will go to ':'طلبك هيروح لفرع ')+(lang==='en'?b.en:b.ar));});
+try{const cb=curBranch();if(cb)$('fBranch').value=cb.id;}catch(e){}
 /* ══════ MISC ══════ */
 $('burger').onclick=()=>{const o=$('mm').classList.toggle('open');$('burger').innerHTML=o?'<i class="ti ti-x"></i>':'<i class="ti ti-menu-2"></i>';};
 $('mm').querySelectorAll('a').forEach(a=>a.onclick=()=>{$('mm').classList.remove('open');$('burger').innerHTML='<i class="ti ti-menu-2"></i>';});
@@ -1564,7 +1570,7 @@ $('fSend').onclick=async()=>{
   if(!facility&&!phone&&!msg){toast(en?'Please fill in your details first.':'من فضلك أدخل بياناتك أولًا.');return;}
   const btn=$('fSend');const oldTxt=btn.textContent;btn.textContent=en?'Sending...':'جارٍ الإرسال...';btn.disabled=true;
   try{
-    await safeInsert('leads',{facility:facility||null,contact_person:person||null,phone:phone||null,message:msg||null});
+    await safeInsert('leads',{facility:facility||null,contact_person:person||null,phone:phone||null,message:msg||null,branch:$('fBranch').value||null});
     toast(en?'Request sent — we reply during working hours':'تم إرسال طلبك — سنرد خلال ساعات العمل');
     ['fName','fPerson','fPhone','fMsg'].forEach(i=>$(i).value='');
   }catch(err){
