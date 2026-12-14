@@ -474,6 +474,176 @@ html,body{overflow-x:clip}
 html{color-scheme:light}
 select{color:#12243D;background-color:#fff}
 select option{color:#12243D;background:#fff}
+/* ═════════ REDESIGN 2026-12 ═════════ */
+:root{--gold:#C9A45C;--gold-d:#9E7C3C;--cream:#F7F2E9;--paper:#F7F2E9;--line:#E7DFD1;--deep:#081424;--pink:#E8798E;}
+body{background:var(--cream);}
+/* top bar */
+.topbar{background:#081424;color:rgba(255,255,255,.72);font-size:12.5px;}
+.tb-in{max-width:1240px;margin:0 auto;padding:7px 28px;display:flex;justify-content:space-between;gap:18px;align-items:center;}
+.tb-i{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+.tb-i i{color:var(--gold);font-size:15px;}
+a.tb-i:hover{color:#fff;}
+@media(max-width:980px){.tb-end{display:none;}}
+@media(max-width:640px){.tb-mid{display:none;}.tb-in{justify-content:center;padding-inline:18px;}}
+/* header */
+nav{background:#0E1E33;border-bottom:none;box-shadow:0 10px 30px -18px rgba(0,0,0,.6);}
+.nav-in{max-width:1240px;padding:10px 28px;gap:22px;}
+.logo{color:#fff;font-size:19px;gap:11px;}
+.logo img{height:62px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));}
+.logo .ben{display:block;font-style:normal;font-family:'Cairo',sans-serif;font-size:10.5px;letter-spacing:.2em;color:var(--gold);font-weight:700;margin-top:1px;}
+.logo small{color:rgba(255,255,255,.5);font-size:11px;letter-spacing:.04em;}
+.hsearch{flex:1;max-width:520px;position:relative;display:block;}
+.hsearch i{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.55);font-size:17px;pointer-events:none;}
+.hsearch input{width:100%;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff;font-family:inherit;font-size:14px;padding:0 44px;}
+.hsearch input::placeholder{color:rgba(255,255,255,.5);}
+.hsearch input:focus{outline:none;border-color:var(--gold);background:rgba(255,255,255,.11);}
+.nright{gap:8px;}
+.lang{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;height:42px;border-radius:11px;}
+.lang:hover{border-color:var(--gold);color:var(--gold);}
+.acct{background:transparent;border:1px solid rgba(255,255,255,.2);height:42px;border-radius:11px;display:inline-flex;align-items:center;gap:7px;font-size:13.5px;}
+.acct:hover{background:rgba(255,255,255,.08);border-color:var(--gold);}
+.acct i{font-size:17px;color:var(--gold);}
+.user{background:rgba(255,255,255,.08);border-color:rgba(201,164,92,.45);color:#fff;height:42px;border-radius:11px;}
+.myord{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;height:42px;border-radius:11px;}
+.cartb{width:auto;height:42px;padding:0 14px;gap:8px;border:none;border-radius:11px;background:var(--accent);color:#fff;font-family:inherit;font-weight:700;font-size:14px;box-shadow:0 10px 22px -10px rgba(122,18,48,.8);}
+.cartb:hover{background:#8E1A3B;color:#fff;}
+.cartb i{font-size:18px;}
+.cartb .badge{position:static;display:inline-flex;align-items:center;justify-content:center;border:none;background:rgba(255,255,255,.2);color:#fff;min-width:22px;height:22px;font-size:12px;}
+.cartb .badge.on{background:var(--gold);color:#0E1E33;}
+.burger{background:transparent;border-color:rgba(255,255,255,.2);color:#fff;}
+.nav-row2{border-top:1px solid rgba(255,255,255,.08);}
+.nr2-in{max-width:1240px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;height:46px;}
+.nlinks{gap:24px;font-size:14px;}
+.nlinks a{color:rgba(255,255,255,.82);opacity:1;}
+.nlinks a:hover{color:var(--gold);}
+.wapill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#fff;background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.45);padding:5px 13px;border-radius:99px;white-space:nowrap;}
+.wapill i{color:#25D366;font-size:16px;}
+.mm{background:#0E1E33;border-bottom:1px solid rgba(255,255,255,.1);}
+.mm a{color:#fff;border-color:rgba(255,255,255,.1);}
+@media(max-width:1180px){.nav-row2{display:none;}.nlinks{display:flex;}.acct{display:inline-flex;}.acct span{display:none;}.acct{width:42px;justify-content:center;padding:0;}}
+@media(max-width:860px){.nav-in{flex-wrap:wrap;row-gap:10px;}.hsearch{order:3;flex-basis:100%;max-width:none;}.myord span{display:none;}}
+@media(max-width:600px){.logo img{height:50px;}.logo{font-size:16px;}.logo small{display:none;}.cartb .cl{display:none;}.lang{padding:0 9px;}.nav-in{padding:8px 14px;gap:8px;}.hsearch input{height:42px;}}
+/* hero */
+.hero{background:#0A1729;color:#fff;}
+.hero-art{display:none;}
+.hero-bg{position:absolute;inset:0;z-index:-1;background:
+ linear-gradient(90deg,rgba(8,20,36,.25),rgba(8,20,36,.75) 55%,rgba(8,20,36,.9)),
+ url(hero-hotel.jpg) center/cover no-repeat,
+ radial-gradient(ellipse 30% 26% at 18% 6%,rgba(232,196,120,.34),transparent 70%),
+ radial-gradient(ellipse 22% 18% at 42% 0%,rgba(232,196,120,.22),transparent 70%),
+ radial-gradient(ellipse 18% 14% at 70% 8%,rgba(232,196,120,.16),transparent 70%),
+ radial-gradient(ellipse 70% 45% at 30% 100%,rgba(40,80,140,.45),transparent 70%),
+ repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 120px),
+ linear-gradient(180deg,#13294A 0%,#0A1729 70%);}
+html[dir=ltr] .hero-bg{transform:scaleX(-1);}
+.hero .wrap{max-width:1240px;padding-top:58px;padding-bottom:40px;}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center;}
+.hero-in{max-width:none;}
+.kicker{background:rgba(201,164,92,.12);border:1px solid rgba(201,164,92,.45);color:#F1E2C3;}
+.kicker .d{background:var(--gold);}
+.hero h1{font-size:54px;color:#fff;letter-spacing:-.01em;}
+.hero h1 em{color:var(--pink);}
+.hero p.lead{color:rgba(255,255,255,.78);font-size:17px;max-width:560px;}
+.btn-rose{background:var(--accent);border:1px solid rgba(255,255,255,.12);}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.45);color:#fff;}
+.btn-ghost:hover{background:rgba(255,255,255,.1);color:#fff;border-color:#fff;}
+.hero-pics{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;height:400px;min-height:0;}
+.hero-pics img{min-height:0;min-width:0;}
+.hero-pics img{width:100%;height:100%;object-fit:cover;border-radius:20px;border:1px solid rgba(201,164,92,.5);box-shadow:0 30px 60px -28px rgba(0,0,0,.8);display:block;}
+.hero-pics .a{grid-row:1/3;}
+.hstats{margin-top:54px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+.hstats>div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:14px;padding:14px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.hstats i{color:var(--gold);font-size:24px;}
+.hstats b{font-family:'Cairo',sans-serif;font-size:21px;color:#fff;line-height:1;}
+.hstats span{font-size:13px;color:rgba(255,255,255,.75);}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr;}.hero-pics{height:300px;order:2;}.hstats{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:620px){.hero .wrap{padding-top:34px;}.hero h1{font-size:34px;}.hero-pics{height:230px;gap:9px;}.hero-pics img{border-radius:14px;}.hstats{grid-template-columns:1fr 1fr;gap:8px;}.hstats>div:last-child{grid-column:1/-1;}.hstats>div{padding:11px;}.hstats b{font-size:18px;}}
+/* catalog */
+.catalog{background:var(--cream);padding:64px 0 70px;}
+.catalog .wrap,.cats .wrap,.logoban .wrap{max-width:1240px;}
+.catalog .sec-head{margin-bottom:22px;}
+.chip{background:#fff;border:1px solid var(--line);color:#3C4A5E;padding:8px 17px;}
+.chip:hover{border-color:var(--gold);}
+.chip.active{background:#0E1E33;border-color:#0E1E33;color:#fff;}
+.pgrid{grid-template-columns:repeat(4,1fr);gap:18px;}
+.pcard{border:1px solid var(--line);border-radius:18px;padding:12px 12px 14px;box-shadow:0 14px 30px -24px rgba(14,30,51,.45);}
+.pcard.has{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 14px 30px -24px rgba(14,30,51,.45);}
+.pimg{position:relative;aspect-ratio:4/3;margin:0 0 12px;border-radius:12px;}
+.pimg .sku{position:absolute;top:8px;inset-inline-end:8px;background:rgba(255,255,255,.92);color:#3C4A5E;font-size:10.5px;font-weight:700;border-radius:7px;padding:2px 7px;letter-spacing:.02em;}
+.pimg.ph .phl{width:56px;height:auto;opacity:.35;}
+.pimg.ph .phs{font-size:12px;color:var(--muted);}
+.pname{font-family:'Cairo',sans-serif;font-weight:700;font-size:15px;color:#0E1E33;margin-bottom:3px;line-height:1.5;}
+.punit2{font-size:12.5px;color:var(--accent);font-weight:600;margin-bottom:12px;}
+.qrow{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap;}
+.qstep{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff;}
+.qstep button{width:30px;height:32px;border:none;background:#FAF7F1;color:#0E1E33;font-size:17px;font-weight:700;cursor:pointer;}
+.qstep button:hover{background:#F1EADD;}
+.qstep .qin{width:46px;height:32px;border:none;border-inline:1px solid var(--line);border-radius:0;padding:0;font-size:14px;text-align:center;}
+.qchips{display:flex;gap:4px;margin:0;}
+.qchips button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 7px;font-family:inherit;font-size:11.5px;font-weight:700;color:#3C4A5E;cursor:pointer;}
+.qchips button:hover{border-color:var(--gold);color:#0E1E33;}
+.addb{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 12px;font-family:inherit;font-size:14px;font-weight:700;border-radius:10px;background:var(--accent);color:#fff;border:none;cursor:pointer;box-shadow:0 10px 20px -12px rgba(122,18,48,.8);}
+.addb:hover{background:#8E1A3B;color:#fff;}
+.addb.in{background:#F3ECDD;color:#5B4520;box-shadow:none;border:1px solid var(--gold);}
+.addb i{font-size:17px;}
+@media(max-width:1100px){.pgrid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:780px){.pgrid{grid-template-columns:1fr 1fr !important;gap:10px;}}
+@media(max-width:560px){.pcard{padding:9px 9px 11px;}.pname{font-size:13.5px;}.qrow{flex-direction:column;align-items:stretch;}.qstep{justify-content:space-between;}.qstep .qin{flex:1;}.qchips{justify-content:space-between;}.qchips button{flex:1;padding:5px 2px;}.addb{font-size:13px;padding:9px 6px;}}
+/* logo banner */
+.logoban{background:var(--cream);padding:0 0 70px;}
+.lb{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -36px rgba(14,30,51,.5);}
+.lb-txt{padding:36px 40px;}
+.lb-txt h3{font-size:28px;color:#0E1E33;margin-bottom:10px;}
+.lb-txt p{color:var(--muted);font-size:15.5px;margin-bottom:18px;max-width:470px;}
+.lb-go{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--accent);}
+.lb-go:hover{gap:12px;}
+html[dir=ltr] .lb-go i{transform:scaleX(-1);}
+.lb-pics{display:grid;grid-template-columns:repeat(3,1fr);height:100%;min-height:230px;}
+.lb-pics img{width:100%;height:100%;object-fit:cover;display:block;}
+@media(max-width:820px){.lb{grid-template-columns:1fr;}.lb-pics{min-height:160px;order:-1;}.lb-txt{padding:26px 22px;}}
+/* about / categories */
+.about{background:#fff;}
+.cats{background:var(--cream);}
+.cgrid{gap:16px;}
+.cc2{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;cursor:pointer;transition:.2s;box-shadow:0 14px 30px -26px rgba(14,30,51,.5);}
+.cc2:hover{transform:translateY(-3px);border-color:var(--gold);}
+.cc2 img{width:104px;height:104px;object-fit:cover;border-radius:12px;flex-shrink:0;}
+.cc2 h4{font-size:16.5px;color:#0E1E33;line-height:1.4;}
+.cc2 .en{display:block;font-size:12px;color:var(--muted);margin:2px 0 10px;}
+.cgo{display:inline-block;font-size:12px;font-weight:700;color:#5B4520;background:#F3ECDD;border:1px solid rgba(201,164,92,.6);padding:3px 11px;border-radius:99px;}
+/* why: map band */
+.why{background:#0B1A2E;}
+.why::before{background:radial-gradient(circle,rgba(201,164,92,.18),transparent 70%);}
+.why .wrap{position:relative;z-index:1;}
+.egmap{position:absolute;left:max(20px,calc(50% - 600px));top:50%;transform:translateY(-50%);width:min(34vw,430px);direction:ltr;height:auto;opacity:.95;z-index:0;pointer-events:none;}
+.egmap .land{fill:rgba(201,164,92,.07);stroke:rgba(201,164,92,.75);stroke-width:1.6;stroke-linejoin:round;}
+.egmap .river{fill:none;stroke:rgba(120,170,230,.5);stroke-width:2;stroke-linecap:round;}
+.egmap .pin circle{fill:var(--gold);}
+.egmap .pin .halo{fill:rgba(201,164,92,.2);animation:pulse 2.4s ease-out infinite;transform-origin:center;transform-box:fill-box;}
+.egmap text{fill:#F1E2C3;font-family:'Cairo',sans-serif;font-size:17px;font-weight:700;}
+html[dir=ltr] .egmap{left:auto;right:max(20px,calc(50% - 600px));}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.why .wgrid{max-width:720px;grid-template-columns:repeat(3,1fr);}
+.wc{background:rgba(11,26,46,.72);border-color:rgba(201,164,92,.22);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}
+.wc:hover{border-color:rgba(201,164,92,.6);}
+.wc .ic{background:transparent;border:1px solid rgba(201,164,92,.6);color:var(--gold);}
+.wc .n{color:rgba(201,164,92,.16);}
+.why .eyebrow{color:var(--gold);}
+@media(max-width:980px){.egmap{opacity:.25;width:90vw;inset-inline-end:-10%;}.why .wgrid{max-width:none;grid-template-columns:1fr 1fr;}}
+@media(max-width:620px){.why .wgrid{grid-template-columns:1fr;}}
+@media(max-width:600px){.logo .ben{display:none;}.logo{font-size:15px;gap:8px;}.logo img{height:44px;}.nright{gap:6px;}.lang,.acct,.burger,.myord{height:38px;width:38px;padding:0;justify-content:center;border-radius:10px;}.cartb{height:38px;padding:0 10px;border-radius:10px;}.nav-in{flex-wrap:wrap;}.nright{flex-shrink:0;}
+ #catChips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px;padding-bottom:4px;}#catChips::-webkit-scrollbar{display:none;}#catChips .chip{white-space:nowrap;flex-shrink:0;}.toolbar{display:block;}}
+.mmlang{display:none;}
+@media(max-width:380px){#langBtn{display:none;}.mmlang{display:block;}.logo{font-size:14px;}.logo img{height:40px;}}
+/* catalog search lives in the header */
+.toolbar .search{display:none;}
+/* footer */
+footer{background:#0B1A2E;border-top:4px solid var(--gold);}
+.fcol a:hover{color:var(--gold);}
+/* misc */
+.eyebrow{color:var(--accent);}
+.sec-head h2{color:#0E1E33;}
+.dark .sec-head h2,.why .sec-head h2{color:#fff;}
 </style>
 <script type="application/ld+json">
 {
@@ -522,52 +692,117 @@ select option{color:#12243D;background:#fff}
 <!-- ═══════ SITE ═══════ -->
 <div class="site blurred" id="site">
 
+<div class="topbar"><div class="tb-in">
+  <a class="tb-i num" href="https://wa.me/201227342967"><i class="ti ti-brand-whatsapp"></i><span data-i="tb1">اتصل أو واتساب:</span> 01227342967</a>
+  <span class="tb-i tb-mid"><i class="ti ti-truck-delivery"></i><span data-i="tb2">توصيل خلال 72 ساعة لأي مكان في مصر</span></span>
+  <span class="tb-i tb-end"><i class="ti ti-map-pin"></i><span data-i="tb3">فروعنا: القاهرة · السويس · شرم الشيخ · الغردقة · مرسى علم</span></span>
+</div></div>
 <nav>
   <div class="nav-in">
     <a class="logo" href="#top" aria-label="El Sherif Supplies">
-      <img src="el-sherif-logo-nav.webp" alt="El Sherif Supplies" width="57" height="68">
+      <img src="el-sherif-crest-light.webp" alt="El Sherif Supplies" width="57" height="68">
       <div><span data-i="brandname" style="display:block;">الشريف للتوريدات</span>
+      <em class="ben">EL SHERIF SUPPLIES</em>
       <small data-i="brandsub">توريدات فندقية · منذ 2004</small></div>
     </a>
-    <div class="nlinks">
-      <a href="#cats" data-i="navc">الأقسام</a>
-      <a href="#why" data-i="navw">لماذا الشريف</a>
-      <a href="#catalog" data-i="navp">الأصناف</a>
-      <a href="#branches" data-i="navb">فروعنا ومصانعنا</a>
-      <a href="#portfolio" data-i="navt">سابقة أعمالنا</a>
-      <a href="#contact" data-i="navk">تواصل معنا</a>
-    </div>
+    <label class="hsearch"><i class="ti ti-search"></i><input type="search" id="hq" placeholder="ابحث عن صنف بالاسم أو الكود..." aria-label="بحث"></label>
     <div class="nright">
       <button class="lang" id="langBtn">EN</button>
-      <button class="acct" id="acctBtn" data-i="createacct">إنشاء حساب</button>
+      <button class="acct" id="acctBtn" aria-label="إنشاء حساب"><i class="ti ti-user"></i><span data-i="createacct">إنشاء حساب</span></button>
       <div class="user" id="userBox" style="display:none;cursor:pointer;" role="button" tabindex="0"><i class="ti ti-user-check"></i><span id="userName"></span><i class="ti ti-chevron-down" style="font-size:12px;opacity:.6;"></i></div>
       <button class="myord" id="myOrdBtn" style="display:none"><i class="ti ti-receipt"></i><span data-i="myord">طلباتي</span></button>
-      <button class="cartb" id="cartBtn" aria-label="Request list"><i class="ti ti-clipboard-list"></i><span class="badge" id="badge">0</span></button>
+      <button class="cartb" id="cartBtn" aria-label="Request list"><i class="ti ti-shopping-cart"></i><span class="cl" data-i="mycart">طلبك</span><span class="badge" id="badge">0</span></button>
       <button class="burger" id="burger" aria-label="Menu"><i class="ti ti-menu-2"></i></button>
     </div>
   </div>
+  <div class="nav-row2"><div class="nr2-in">
+    <div class="nlinks">
+      <a href="#catalog" data-i="navp">الأصناف</a>
+      <a href="#cats" data-i="navc">الأقسام</a>
+      <a href="#logo" data-i="navl">منتجات بشعار فندقك</a>
+      <a href="#why" data-i="navw">لماذا الشريف</a>
+      <a href="#branches" data-i="navb">فروعنا ومصانعنا</a>
+      <a href="#portfolio" data-i="navt">سابقة أعمالنا</a>
+      <a href="#contact" data-i="navq">اطلب عرض سعر</a>
+    </div>
+    <a class="wapill" href="https://wa.me/201227342967"><i class="ti ti-brand-whatsapp"></i><span data-i="wap">كلّمنا واتساب</span></a>
+  </div></div>
   <div class="mm" id="mm">
-    <a href="#cats" data-i="navc">الأقسام</a>
-    <a href="#why" data-i="navw">لماذا الشريف</a>
     <a href="#catalog" data-i="navp">الأصناف</a>
+    <a href="#cats" data-i="navc">الأقسام</a>
+    <a href="#logo" data-i="navl">منتجات بشعار فندقك</a>
+    <a href="#why" data-i="navw">لماذا الشريف</a>
     <a href="#branches" data-i="navb">فروعنا ومصانعنا</a>
     <a href="#portfolio" data-i="navt">سابقة أعمالنا</a>
-    <a href="#contact" data-i="navk">تواصل معنا</a>
+    <a href="#contact" data-i="navq">اطلب عرض سعر</a>
     <a href="#" id="mmAcct" data-i="createacct">إنشاء حساب</a>
+    <a href="#" id="mmLang" class="mmlang">English / عربي</a>
   </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero" id="top">
-  <div class="hero-art" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="hero-in">
-      <div class="kicker"><span class="d"></span><span data-i="kick">منذ 2004 · أكثر من 21 عامًا في خدمة الضيافة</span></div>
-      <h1 data-i="h1">كل ما تحتاجه منشأتك، <em>من مورد واحد</em>.</h1>
-      <p class="lead" data-i="lead">أكياس، مستلزمات مطابخ ومطاعم، مشروبات ساخنة، شرائط تزيين، شموع، ومنظفات وتعطير — 378 صنفًا بجودة تثق بها الفنادق والمنتجعات والمطاعم في مصر.</p>
-      <div class="hctas">
-        <a href="#catalog" class="btn btn-rose" data-i="cta1">تصفّح الأصناف</a>
-        <a href="#contact" class="btn btn-ghost" data-i="cta2">اطلب عرض سعر</a>
+    <div class="hero-grid">
+      <div class="hero-in">
+        <div class="kicker"><span class="d"></span><span data-i="kick">منذ 2004 · أكثر من 21 عامًا في خدمة الضيافة</span></div>
+        <h1 data-i="h1">كل ما تحتاجه منشأتك، <em>من مورد واحد</em>.</h1>
+        <p class="lead" data-i="lead">378 صنفًا بجودة تثق بها الفنادق والمنتجعات والمطاعم في مصر — أكياس، مستلزمات مطابخ، مشروبات ساخنة، شموع، ومنظفات وتعطير. توريد مباشر خلال 72 ساعة لأي مكان.</p>
+        <div class="hctas">
+          <a href="#catalog" class="btn btn-rose" data-i="cta1">ابدأ الطلب الآن</a>
+          <a href="#contact" class="btn btn-ghost" data-i="cta2">اطلب عرض سعر مخصص</a>
+        </div>
+      </div>
+      <div class="hero-pics" aria-hidden="true">
+        <img class="a" src="products/p/c279_11.jpg" alt="" width="360" height="360">
+        <img class="b" src="products/p/bags_11.jpg" alt="" width="360" height="360">
+        <img class="c" src="products/p/c279_10.jpg" alt="" width="360" height="360">
+      </div>
+    </div>
+    <div class="hstats">
+      <div><i class="ti ti-award"></i><b class="num">+21</b><span data-i="hs1">عامًا من الخبرة</span></div>
+      <div><i class="ti ti-packages"></i><b class="num">378</b><span data-i="hs2">صنفًا معتمدًا</span></div>
+      <div><i class="ti ti-building-factory-2"></i><b data-i="hs3b">مصانعنا</b><span data-i="hs3">الخاصة للتصنيع</span></div>
+      <div><i class="ti ti-map-pin"></i><b class="num">6</b><span data-i="hs4">فروع في مصر</span></div>
+      <div><i class="ti ti-truck-delivery"></i><b class="num">72</b><span data-i="hs5">ساعة للتوصيل</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="catalog" id="catalog">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i="eb2">الأصناف</span>
+      <h2 data-i="calh">كتالوج الأصناف بالجملة</h2>
+      <p data-i="calp">اختر الأصناف والكميات ثم أرسل طلبك، وسيرسل لك فريق المبيعات عرض السعر. تصفّح بحرية بدون حساب؛ الحساب مطلوب فقط عند الإرسال.</p>
+    </div>
+    <div class="toolbar">
+      <div class="chips" id="catChips"></div>
+      <div class="search"><i class="ti ti-search"></i><input type="search" id="q" data-ph="ابحث باسم الصنف..." placeholder="ابحث باسم الصنف..."></div>
+    </div>
+    <div class="subrow" id="subChips"></div>
+    <div class="countbar" id="countLine"></div>
+    <div class="pgrid" id="pgrid"></div>
+    <div class="more"><button class="btn btn-out" id="moreBtn" data-i="more">عرض المزيد</button></div>
+  </div>
+</section>
+
+<!-- LOGO PRODUCTS -->
+<section class="logoban" id="logo">
+  <div class="wrap">
+    <div class="lb">
+      <div class="lb-txt">
+        <span class="eyebrow" data-i="lb_eb">منتجات بشعارك</span>
+        <h3 data-i="lb_h">منتجات بشعار فندقك</h3>
+        <p data-i="lb_p">أمبولات شامبو وشاور جل، أكياس لاندري، سليبر وكوسترز — كلها بشعار فندقك أو مطعمك، علشان الضيف يشوف اسمك في كل تفصيلة.</p>
+        <a href="#contact" class="lb-go"><span data-i="lb_go">اطلب عرض سعر بشعارك</span> <i class="ti ti-arrow-left"></i></a>
+      </div>
+      <div class="lb-pics" aria-hidden="true">
+        <img src="products/p/bags_11.jpg" alt="" width="360" height="360" loading="lazy">
+        <img src="products/p/bags_09.jpg" alt="" width="360" height="360" loading="lazy">
+        <img src="products/p/k120_03.jpg" alt="" width="360" height="360" loading="lazy">
       </div>
     </div>
   </div>
@@ -580,12 +815,6 @@ select option{color:#12243D;background:#fff}
       <span class="eyebrow" data-i="eb_ab">عن الشريف للتوريدات</span>
       <h2 data-i="ab_h">أكثر من عقدين من الثقة في عالم الضيافة</h2>
       <p data-i="ab_p">تأسست الشريف للتوريدات عام 2004، وقضت أكثر من 20 عامًا في كسب ثقة الفنادق والمطاعم والمقاهي في مصر. بدأنا كمورّد متخصص للضيافة، وأصبحنا اليوم شريكًا متكاملًا للمطابخ وفرق الخدمة وأقسام الهاوس كيبينج — نعتمد على الثبات والجودة والعناية في كل توريدة.</p>
-    </div>
-    <div class="stats reveal">
-      <div class="stat"><b class="num">21+</b><span data-i="st1">عامًا من الخبرة</span></div>
-      <div class="stat"><b class="num">6</b><span data-i="st2">أقسام رئيسية</span></div>
-      <div class="stat"><b class="num">100%</b><span data-i="st3">رضا في التوريد</span></div>
-      <div class="stat"><b class="num">72H</b><span data-i="st4">مدة التوريد</span></div>
     </div>
     <p class="about-foot reveal" data-i="ab_foot">نخدم الفنادق والمطاعم والمقاهي في كل أنحاء مصر بتوريد موثوق وفي موعده.</p>
   </div>
@@ -605,6 +834,7 @@ select option{color:#12243D;background:#fff}
 
 <!-- WHY EL SHERIF -->
 <section class="why dark" id="why">
+  <svg class="egmap" viewBox="0 0 520 560" aria-hidden="true"><path class="land" d="M30.5 17.9 L85.3 21.7 L117.8 29.9 L182.8 54.4 L223.4 38.1 L243.7 23.9 L268.1 16.3 L300.6 20.7 L320.9 34.3 L349.4 43.5 L381.9 41.9 L398.9 31.5 L426.6 131.0 L416.8 159.3 L411.1 184.9 L403.4 216.9 L400.2 226.7 L388.0 214.8 L373.8 199.0 L353.4 155.5 L333.1 108.7 L323.0 125.0 L335.2 151.7 L353.4 192.5 L371.7 225.6 L383.1 252.8 L387.6 280.5 L401.4 315.3 L414.4 342.5 L426.2 371.3 L438.8 402.3 L449.7 432.2 L463.1 435.0 L455.0 470.3 L479.4 505.6 L495.6 527.4 L507.8 538.3 L284.4 538.3 L24.4 538.3 L24.4 144.1 L12.2 95.1 L30.5 17.9Z"/><path class="river" d="M277.9 101.1 L268.1 157.7 L264.1 206.6 L260.0 255.5 L284.4 288.2 L312.8 315.3 L337.2 337.1 L345.3 380.6 L345.3 424.1 L341.2 505.6M277.9 101.1 L243.7 23.9M277.9 101.1 L300.6 20.7"/><g class="pin" transform="translate(277.9 101.1)"><circle r="16" class="halo"/><circle r="6"/><text x="-14" y="5" text-anchor="end">القاهرة</text></g><g class="pin" transform="translate(331.1 104.9)"><circle r="16" class="halo"/><circle r="6"/><text x="14" y="5" text-anchor="start">السويس</text></g><g class="pin" transform="translate(403.4 216.9)"><circle r="16" class="halo"/><circle r="6"/><text x="14" y="5" text-anchor="start">شرم الشيخ</text></g><g class="pin" transform="translate(382.3 252.8)"><circle r="16" class="halo"/><circle r="6"/><text x="-14" y="5" text-anchor="end">الغردقة</text></g><g class="pin" transform="translate(426.2 371.3)"><circle r="16" class="halo"/><circle r="6"/><text x="-14" y="5" text-anchor="end">مرسى علم</text></g></svg>
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow" data-i="eb_why">لماذا الشريف</span>
@@ -622,25 +852,6 @@ select option{color:#12243D;background:#fff}
       <div class="wc"><span class="n">08</span><div class="ic"><i class="ti ti-device-mobile"></i></div><h3 data-i="w8h">اطلب أونلاين بالعربي والإنجليزي</h3><p data-i="w8p">الكتالوج كاملًا على الموقع؛ اختر الأصناف والكميات من الموبايل في أي وقت، ولكل طلب رقم مرجعي.</p></div>
       <div class="wc"><span class="n">09</span><div class="ic"><i class="ti ti-bolt"></i></div><h3 data-i="w9h">شركة مصرية سريعة القرار</h3><p data-i="w9p">تتواصل مباشرة مع إدارة الشركة وفريق المبيعات — رد أسرع ومرونة أكبر في الكميات والتعاقدات.</p></div>
     </div>
-  </div>
-</section>
-
-<!-- CATALOG -->
-<section class="catalog" id="catalog">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow" data-i="eb2">الأصناف</span>
-      <h2 data-i="calh">378 صنفًا — تصفّح وأضف إلى طلبك</h2>
-      <p data-i="calp">اختر الأصناف والكميات ثم أرسل طلبك، وسيرسل لك فريق المبيعات عرض السعر. تصفّح بحرية بدون حساب؛ الحساب مطلوب فقط عند الإرسال.</p>
-    </div>
-    <div class="toolbar">
-      <div class="chips" id="catChips"></div>
-      <div class="search"><i class="ti ti-search"></i><input type="search" id="q" data-ph="ابحث باسم الصنف..." placeholder="ابحث باسم الصنف..."></div>
-    </div>
-    <div class="subrow" id="subChips"></div>
-    <div class="countbar" id="countLine"></div>
-    <div class="pgrid" id="pgrid"></div>
-    <div class="more"><button class="btn btn-out" id="moreBtn" data-i="more">عرض المزيد</button></div>
   </div>
 </section>
 
@@ -1066,8 +1277,13 @@ const EN={
  createacct:'Create account',signin:'Sign in',pass:'Password',
  kick:'Since 2004 · Over 21 years serving hospitality',
  h1:'Everything your property needs, <em>from one supplier</em>.',
- lead:'Bags, kitchen and restaurant supplies, hot-beverage essentials, decoration ribbons, candles, and cleaning and fragrance products — 378 items trusted by hotels, resorts and restaurants across Egypt.',
- cta1:'Browse products',cta2:'Request a quote',
+ lead:'378 items trusted by hotels, resorts and restaurants across Egypt — bags, kitchen supplies, hot beverages, candles, cleaning and fragrance. Direct delivery within 72 hours anywhere. ',leadOld:'Bags, kitchen and restaurant supplies, hot-beverage essentials, decoration ribbons, candles, and cleaning and fragrance products — 378 items trusted by hotels, resorts and restaurants across Egypt.',
+ cta1:'Start your order',cta2:'Request a custom quote',
+ tb1:'Call or WhatsApp:',tb2:'Delivery within 72 hours anywhere in Egypt',tb3:'Branches: Cairo · Suez · Sharm El Sheikh · Hurghada · Marsa Alam',
+ mycart:'Order',navl:'Logo products',navq:'Request a quote',wap:'WhatsApp us',
+ hs1:'years of experience',hs2:'approved items',hs3b:'Our own',hs3:'factories',hs4:'branches in Egypt',hs5:'hours to deliver',
+ lb_eb:'Your logo',lb_h:'Products with your hotel’s logo',lb_p:'Shampoo and shower-gel bottles, laundry bags, slippers and coasters — all printed with your hotel or restaurant logo, so guests see your name in every detail.',lb_go:'Request a quote with your logo',
+ ph_hq:'Search items by name or code...',
  eb_ab:'About El Sherif Supplies',ab_h:'Over two decades of trust in hospitality',
  ab_p:'Founded in 2004, El Sherif Supplies has spent more than twenty years earning the trust of hotels, restaurants and cafés across Egypt. What began as a dedicated hospitality supplier has grown into a full-service partner for kitchens, service teams and housekeeping departments alike — built on consistency, quality and care in every delivery.',
  st1:'years of experience',st2:'core departments',st3:'delivery satisfaction',st4:'delivery turnaround',
@@ -1083,7 +1299,7 @@ const EN={
  w7h:'One contract for all your properties',w7p:'We supply every property in a hotel chain — Cairo, Sokhna and the Red Sea — with the same quality and the same service.',
  w8h:'Order online in Arabic and English',w8p:'The full catalog is on the site; pick items and quantities from your phone at any time, and every request gets a reference number.',
  w9h:'A fast-moving Egyptian company',w9p:'You deal directly with management and the sales team — quicker answers and more flexibility on volumes and contracts.',
- eb2:'Products',calh:'378 items — browse and add to your request',calp:'Choose items and quantities, then send your request and the sales team will send you a quote. Browse freely without an account; an account is only needed to send.',more:'Show more',
+ eb2:'Products',calh:'Wholesale product catalogue',calhOld:'378 items — browse and add to your request',calp:'Choose items and quantities, then send your request and the sales team will send you a quote. Browse freely without an account; an account is only needed to send.',more:'Show more',
  eb3:'Supply & warehouses',th:'Our own warehouses, fleet and team',tp:'We control every step, from our warehouse to your door.',
  t1h:'Delivered in 72 hours',t1p:'From receipt of the purchase order, with quantities confirmed in advance.',
  t2h:'Delivered to your stores',t2p:'Anywhere in Egypt.',
@@ -1133,7 +1349,7 @@ const EN={
 const AR={};
 document.querySelectorAll('[data-i]').forEach(el=>{AR[el.dataset.i]=el.innerHTML;});
 AR.gt2='مرحبًا بعودتك';AR.gs2='سجّل الدخول لعرض طلبك المحفوظ وبيانات التسليم.';
-AR.ph_q='ابحث باسم الصنف...';AR.ph_f1='فندق / مطعم / مقهى';AR.ph_f2='الاسم';AR.ph_f4='الأصناف والكميات المطلوبة...';
+AR.ph_q='ابحث باسم الصنف...';AR.ph_hq='ابحث عن صنف بالاسم أو الكود...';AR.ph_f1='فندق / مطعم / مقهى';AR.ph_f2='الاسم';AR.ph_f4='الأصناف والكميات المطلوبة...';
 AR.pcairo='القاهرة والسخنة';AR.psharm='شرم الشيخ';AR.pghar='الغردقة';AR.pmersa='مرسى علم';
 let lang='ar';
 function setLang(l){
@@ -1144,6 +1360,7 @@ function setLang(l){
   document.querySelectorAll('[data-i]').forEach(el=>{ if(D[el.dataset.i]!==undefined) el.innerHTML=D[el.dataset.i]; });
   document.title=(D===EN)?'El Sherif Supplies — Hotel, Restaurant & Café Supplies in Egypt':'الشريف للتوريدات الفندقية — مستلزمات الفنادق والمطاعم والكافيهات | El Sherif Supplies';
   document.getElementById('q').placeholder=D.ph_q;
+  document.getElementById('hq').placeholder=D.ph_hq;
   document.getElementById('fName').placeholder=D.ph_f1;
   document.getElementById('fPerson').placeholder=D.ph_f2;
   document.getElementById('fMsg').placeholder=D.ph_f4;
@@ -1302,15 +1519,15 @@ function renderPort(){
 }
 
 /* ══════ CATEGORIES ══════ */
+const CTILE={bags:'bags_09',kitchen:'k100_04',beverage:'bev_12',decor:'bev200_10',candles:'c229_01',cleaning:'c229_14'};
 function renderCats(){
   const en=lang==='en';
   $('catGrid').innerHTML=CATS.map(c=>{
     const n=P.filter(p=>p[0]===c.id).length;
-    const im=CIMG[c.id];
-    return '<div class="cc" data-go="'+c.id+'" role="button" tabindex="0">'+(im?'<div class="cimg" style="background-image:url('+im[0]+');background-position:'+im[1]+'"></div>':'')+'<div class="ic"><i class="ti '+c.ic+'"></i></div>'
+    const im=CTILE[c.id];
+    return '<div class="cc2" data-go="'+c.id+'" role="button" tabindex="0"><img src="products/p/'+im+'.jpg" alt="" width="120" height="120" loading="lazy"><div class="cc2t">'
       +'<h4>'+(en?c.en:c.ar)+'</h4><span class="en">'+(en?c.ar:c.en)+'</span>'
-      +'<p class="d">'+(en?c.den:c.dar)+'</p>'
-      +'<span class="cnt"><span class="num">'+n+'</span> '+(en?'items':'صنف')+'</span></div>';
+      +'<span class="cgo"><span class="num">'+n+'</span> '+(en?'items · Browse':'صنف · تصفّح')+'</span></div></div>';
   }).join('');
   $('catChips').innerHTML='<div class="chip'+(filter==='all'?' active':'')+'" data-c="all">'+(lang==='en'?'All':'الكل')+'</div>'
     +CATS.map(c=>'<div class="chip'+(filter===c.id?' active':'')+'" data-c="'+c.id+'">'+(lang==='en'?c.en:c.ar)+'</div>').join('');
@@ -1336,10 +1553,11 @@ function matches(){
   return P.filter(p=>{
     if(filter!=='all'&&p[0]!==filter)return false;
     if(SUBS[filter]&&sub!=='all'&&p[1]!==sub)return false;
-    if(q&&!(p[2].toLowerCase().includes(q)||p[3].toLowerCase().includes(q)))return false;
+    if(q&&!(p[2].toLowerCase().includes(q)||p[3].toLowerCase().includes(q)||String(p[5]||'').toLowerCase().includes(q)))return false;
     return true;
   });
 }
+var pend={};
 function render(reset){
   if(reset)shown=24;
   const list=matches();
@@ -1348,19 +1566,37 @@ function render(reset){
     ? 'Showing <span class="num">'+slice.length+'</span> of <span class="num">'+list.length+'</span> items'
     : 'عرض <span class="num">'+slice.length+'</span> من <span class="num">'+list.length+'</span> صنف';
   if(!list.length){$('pgrid').innerHTML='<div class="none">'+(lang==='en'?'No items match that search.':'لا توجد أصناف مطابقة لبحثك.')+'</div>';$('moreBtn').style.display='none';return;}
+  const en=lang==='en';
   $('pgrid').innerHTML=slice.map(p=>{
-    const id=p[4],q=cart[id]||0;
-    const ctrl=q>0
-      ?'<div class="step"><button data-d="'+id+'" aria-label="-">−</button><input class="qin num" type="number" inputmode="numeric" min="0" value="'+q+'" data-q="'+id+'" aria-label="'+(lang==='en'?'Quantity':'الكمية')+'"><button data-u="'+id+'" aria-label="+">+</button></div>'
-      :'<button class="btn addb" data-u="'+id+'"><i class="ti ti-plus"></i> '+(lang==='en'?'Add to request':'أضف للطلب')+'</button>';
+    const id=p[4],inC=(cart[id]||0)>0,q=inC?cart[id]:(pend[id]||1),k=inC?'':'p';
     const ph=pimg(p[2],p[5]);
-    return '<div class="pcard'+(q?' has':'')+'">'+(ph?'<div class="pimg"><img src="'+ph+'" alt="'+p[2].replace(/"/g,'&quot;')+'" loading="lazy" width="320" height="320"></div>':'<div class="pimg ph"><img src="el-sherif-logo-nav.webp" alt=""><span>'+(lang==='en'?'Photo coming soon':'الصورة قريبًا')+'</span></div>')+'<div class="pcat">'+catName(cat(p[0]))+'</div>'
-      +'<div class="pname">'+p[2]+'</div><span class="punit">'+p[3]+'</span>'
-      +'<div class="pfoot">'+ctrl+'</div></div>';
+    const img=ph?'<img src="'+ph+'" alt="'+p[2].replace(/"/g,'&quot;')+'" loading="lazy" width="320" height="320">':'<img class="phl" src="el-sherif-logo-nav.webp" alt=""><span class="phs">'+(en?'Photo coming soon':'الصورة قريبًا')+'</span>';
+    return '<div class="pcard'+(inC?' has':'')+'"><div class="pimg'+(ph?'':' ph')+'">'+img+(p[5]?'<span class="sku num">'+p[5]+'</span>':'')+'</div>'
+      +'<div class="pname">'+p[2]+'</div><div class="punit2">'+(en?'Unit: ':'الوحدة: ')+p[3]+'</div>'
+      +'<div class="qrow"><div class="qstep"><button data-'+k+'u="'+id+'" aria-label="+">+</button><input class="qin num" type="number" inputmode="numeric" min="'+(inC?0:1)+'" value="'+q+'" data-'+k+'q="'+id+'" aria-label="'+(en?'Quantity':'الكمية')+'"><button data-'+k+'d="'+id+'" aria-label="-">−</button></div>'
+      +'<div class="qchips">'+[10,50,100].map(n=>'<button data-'+(inC?'plus':'pplus')+'="'+id+'" data-n="'+n+'">+'+n+'</button>').join('')+'</div></div>'
+      +(inC?'<button class="addb in" data-open="1"><i class="ti ti-circle-check"></i> '+(en?'In your order':'في طلبك')+' · <span class="num">'+q+'</span></button>'
+           :'<button class="addb" data-add="'+id+'"><i class="ti ti-shopping-cart-plus"></i> '+(en?'Add to order':'أضف للطلب')+'</button>')
+      +'</div>';
   }).join('');
   $('moreBtn').style.display=list.length>shown?'':'none';
 }
-$('pgrid').onclick=e=>{const u=e.target.closest('[data-u]'),d=e.target.closest('[data-d]');if(u)add(u.dataset.u);if(d)dec(d.dataset.d);};
+$('mmLang').onclick=e=>{e.preventDefault();$('langBtn').click();$('mm').classList.remove('open');};
+$('pgrid').onclick=e=>{
+  const t=a=>e.target.closest('['+a+']');let el;
+  if(el=t('data-u'))return add(el.dataset.u,true);
+  if(el=t('data-d'))return dec(el.dataset.d);
+  if(el=t('data-plus')){const id=el.dataset.plus;return setQty(id,(cart[id]||0)+Number(el.dataset.n));}
+  if(el=t('data-pu')){const id=el.dataset.pu;pend[id]=(pend[id]||1)+1;return render();}
+  if(el=t('data-pd')){const id=el.dataset.pd;pend[id]=Math.max(1,(pend[id]||1)-1);return render();}
+  if(el=t('data-pplus')){const id=el.dataset.pplus;pend[id]=(pend[id]||0)+Number(el.dataset.n);return render();}
+  if(el=t('data-add')){const id=el.dataset.add;cart[id]=(cart[id]||0)+(pend[id]||1);delete pend[id];sync();toast((lang==='en'?'Added: ':'تمت الإضافة: ')+byId(id)[2]);return;}
+  if(t('data-open'))return openCart();
+};
+$('pgrid').addEventListener('change',e=>{const q=e.target.closest('[data-pq]');if(q){pend[q.dataset.pq]=Math.max(1,Math.floor(Number(q.value)||1));render();}});
+$('hq').addEventListener('input',e=>{$('q').value=e.target.value;search=e.target.value;render(true);});
+$('hq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('catalog').scrollIntoView({behavior:'smooth'});}});
+$('q').addEventListener('input',e=>{$('hq').value=e.target.value;});
 $('moreBtn').onclick=()=>{shown+=24;render();};
 $('q').oninput=e=>{search=e.target.value;render(true);};
 
