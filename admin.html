@@ -159,6 +159,7 @@ header.top{background:var(--navy);color:#fff;padding:14px 0;position:sticky;top:
     <div class="toolbar">
       <input id="searchBox" type="text" placeholder="ابحث بالاسم أو رقم الطلب أو الهاتف...">
       <select id="statusFilter"></select>
+      <select id="branchFilter"><option value="">كل الفروع</option><option value="cairo">القاهرة</option><option value="suez">السويس</option><option value="sharm">شرم الشيخ</option><option value="hurghada">الغردقة</option><option value="marsa">مرسى علم</option></select>
       <button class="btn" id="addProductBtn" style="width:auto;display:none;padding:9px 16px;"><i class="ti ti-plus"></i> إضافة منتج</button>
       <button class="refreshBtn" id="refreshBtn"><i class="ti ti-refresh"></i> تحديث</button>
     </div>
@@ -253,6 +254,7 @@ function switchTab(t){
   $('tab'+t[0].toUpperCase()+t.slice(1)).classList.add('on');
   $('addProductBtn').style.display = t==='products' ? 'flex' : 'none';
   $('statusFilter').style.display = t==='products' ? 'none' : '';
+  $('branchFilter').style.display = t==='orders' ? '' : 'none';
   buildStatusFilter();
   openId=null;
   load();
@@ -268,6 +270,8 @@ function buildStatusFilter(){
   $('statusFilter').innerHTML='<option value="">كل الحالات</option>'+list.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('');
 }
 $('statusFilter').onchange=render;
+$('branchFilter').onchange=render;
+try{const f=new URLSearchParams(location.search).get('far3');if(f)$('branchFilter').value=f;}catch(e){}
 buildStatusFilter();
 
 /* ── DATA ── */
@@ -310,6 +314,7 @@ function render(){
   const st=$('statusFilter').value;
   let list=rows.filter(r=>{
     if(tab!=='products' && st && r.status!==st) return false;
+    const bf=$('branchFilter').value; if(tab==='orders' && bf && r.branch!==bf) return false;
     if(!q) return true;
     const hay=tab==='orders'
       ? [r.ref,r.customer_name,r.phone,r.email,r.facility].join(' ').toLowerCase()
@@ -361,7 +366,7 @@ function orderCard(r){
   return '<div class="rowc'+(openId===String(r.id)?' open':'')+'" data-id="'+r.id+'">'
    +'<div class="rtop">'
      +'<div><div class="ref num">'+r.ref+'</div><div class="rname">'+esc(r.customer_name)+'</div>'
-     +'<div class="rmeta">'+fmtDate(r.created_at)+' · '+(r.phone?'<span class="num">'+esc(r.phone)+'</span> · ':'')+payLabel(r.payment_method)+'</div></div>'
+     +'<div class="rmeta">'+fmtDate(r.created_at)+' · '+(r.phone?'<span class="num">'+esc(r.phone)+'</span> · ':'')+payLabel(r.payment_method)+(r.branch?' · <b>فرع '+({cairo:'القاهرة',suez:'السويس',sharm:'شرم الشيخ',hurghada:'الغردقة',marsa:'مرسى علم'}[r.branch]||esc(r.branch))+'</b>':'')+(r.pickup?' · استلام من الفرع':'')+'</div></div>'
      +'<div style="display:flex;align-items:center;gap:12px;">'+statusBadge(r.status,ORDER_STATUSES)+'<div class="rtotal">'+(Number(r.total)>0?EGP(r.total):'عرض سعر')+'</div></div>'
    +'</div>'
    +'<div class="rdet">'

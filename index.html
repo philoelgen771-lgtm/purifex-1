@@ -431,6 +431,22 @@ footer{background:var(--deep);color:rgba(255,255,255,.6);padding:52px 0 24px;}
 .pimg{aspect-ratio:1/1;border-radius:12px;overflow:hidden;margin:-6px -6px 14px;background:#EFEAE2}.pimg img{width:100%;height:100%;object-fit:cover;display:block}
 .pimg.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#F4EFE7}.pimg.ph img{width:70px;height:auto;opacity:.35}.pimg.ph span{font-size:12.5px;color:#8a8070}
 @media(max-width:560px){.pgrid{grid-template-columns:1fr 1fr !important;gap:10px}.pcard{padding:11px}.pimg{margin:-3px -3px 10px}.pcard .pname{font-size:13.5px;line-height:1.45}.pcard .addb{font-size:12.5px;padding:8px 6px}}
+
+/* receipt + branch */
+html,body{overflow-x:clip}
+.opt{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;cursor:pointer}
+.paynote{margin-top:12px;background:var(--paper);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--ink)}
+.rcpt{font-size:14px}.rhead{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;padding:14px 16px;border-radius:14px}
+.rhead img{height:44px;background:#fff;border-radius:6px;padding:3px}.rhead div{flex:1;display:flex;flex-direction:column}.rhead span{font-size:12.5px;opacity:.8}.rhead .xbtn{color:#fff}
+.rok{text-align:center;padding:18px 0 14px;border-bottom:1.5px dashed var(--line)}.rok>i{font-size:40px;color:var(--ok)}.rok h3{margin:4px 0}.rok p{color:var(--muted);margin:0 0 8px}
+.rref{font-family:'Cairo',sans-serif;font-weight:800;font-size:22px;color:var(--accent-d);letter-spacing:.04em}.rok small{display:block;color:var(--muted)}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:14px 0;border-bottom:1.5px dashed var(--line)}.rgrid span{display:block;color:var(--muted);font-size:12.5px}
+.rtab{width:100%;border-collapse:collapse;margin:12px 0}.rtab th{font-size:12.5px;color:var(--muted);text-align:start;padding:6px 4px;border-bottom:1px solid var(--line)}
+.rtab td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}.rtab td small{display:block;color:var(--muted);font-size:12px}.rtab td.n{white-space:nowrap;font-variant-numeric:tabular-nums}.rcpt{max-width:100%;overflow-x:hidden}.rtab{table-layout:auto}.rtab td:first-child{width:55%}
+.rtot{display:flex;flex-direction:column;gap:6px;padding:4px 0 12px}.rtot>div{display:flex;justify-content:space-between}.rtot .big{border-top:1px solid var(--line);padding-top:8px;font-size:16px}
+.rtot .big b{font-family:'Cairo',sans-serif;font-size:21px;color:var(--accent-d)}.rtot em{font-style:normal;align-self:flex-start;background:#FFF4E5;color:#7A4A00;border-radius:99px;padding:3px 10px;font-size:12.5px}
+.rbtns{display:flex;flex-direction:column;gap:10px}.rwa{background:#1E7A46;color:#fff;justify-content:center}.rcall{border:1.5px solid var(--line);justify-content:center}
+@media print{body *{visibility:hidden}#rcpt,#rcpt *{visibility:visible}#rcpt{position:absolute;inset:0}.rbtns,.xbtn{display:none!important}}
 </style>
 <script type="application/ld+json">
 {
@@ -990,7 +1006,7 @@ let P=[];
 let productsLoaded=false;
 async function loadProducts(){
   try{
-    const r = await fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,category,subcategory,unit,sort_order,sku&active=eq.true&order=sort_order.asc', {
+    const r = await fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,category,subcategory,unit,sort_order,sku,price&active=eq.true&order=sort_order.asc', {
       headers:{ 'apikey': SUPABASE_ANON_KEY, 'Authorization':'Bearer '+SUPABASE_ANON_KEY }
     });
     if(!r.ok) throw new Error('fetch failed: '+r.status);
@@ -1001,7 +1017,8 @@ async function loadProducts(){
       row.name,
       row.unit||'',
       row.id,
-      row.sku||''
+      row.sku||'',
+      Number(row.price)||0
     ]);
     productsLoaded=true;
   }catch(err){
@@ -1336,6 +1353,14 @@ function closeM(){mov.classList.remove('in');}
 mov.onclick=e=>{if(e.target===mov)closeM();};
 $('coBtn').onclick=()=>{account?deliveryModal():signupModal();};
 function mini(){return '<div class="mini"><i class="ti ti-clipboard-list"></i><span><span class="num">'+count()+'</span> '+(lang==='en'?'items in your request':'صنف في طلبك')+'</span></div>';}
+const BRANCHES=[
+ {id:'cairo',ar:'القاهرة',en:'Cairo',wa:'201227342967'},
+ {id:'suez',ar:'السويس',en:'Suez',wa:'201227342967',cash:true},
+ {id:'sharm',ar:'شرم الشيخ',en:'Sharm El Sheikh',wa:'201227342967'},
+ {id:'hurghada',ar:'الغردقة',en:'Hurghada',wa:'201227342967'},
+ {id:'marsa',ar:'مرسى علم',en:'Marsa Alam',wa:'201227342967'}];
+(function(){try{const f=new URLSearchParams(location.search).get('far3')||new URLSearchParams(location.search).get('branch');if(f&&BRANCHES.some(b=>b.id===f))localStorage.setItem('sh_branch',f);}catch(e){}})();
+function curBranch(){let id='';try{id=localStorage.getItem('sh_branch')||'';}catch(e){}return BRANCHES.find(b=>b.id===id)||null;}
 function deliveryModal(){
   closeCart();
   const en=lang==='en';
@@ -1343,23 +1368,34 @@ function deliveryModal(){
   const area=(account&&account.addrArea)||'';
   const street=(account&&account.addrStreet)||'';
   const notes=(account&&account.addrNotes)||'';
-  openM('<div class="mtop"><div><h3>'+(en?'Confirm your quote request':'تأكيد طلب عرض السعر')+'</h3>'
-   +'<p class="ms">'+(en?'Confirm the delivery details and the sales team will send you a quote.':'أكّد بيانات التسليم وسيرسل لك فريق المبيعات عرض السعر.')+'</p></div>'
+  const cb=curBranch();
+  openM('<div class="mtop"><div><h3>'+(en?'Confirm your order':'تأكيد الطلب')+'</h3>'
+   +'<p class="ms">'+(en?'Choose your branch and how you receive the order.':'اختار الفرع وطريقة الاستلام.')+'</p></div>'
    +'<button class="xbtn" id="mxD" aria-label="Close"><i class="ti ti-x"></i></button></div>'+mini()
-   +'<div class="row2"><div><label class="fl" style="margin-top:0;">'+(en?'City / Governorate':'المدينة / المحافظة')+'</label><input class="fi" id="dCity" value="'+esc2(city)+'" required></div>'
-   +'<div><label class="fl" style="margin-top:0;">'+(en?'Area / district':'المنطقة / الحي')+'</label><input class="fi" id="dArea" value="'+esc2(area)+'" required></div></div>'
+   +'<label class="fl" style="margin-top:0;" for="dBranch">'+(en?'Branch':'الفرع')+'</label>'
+   +'<select class="fi" id="dBranch">'+BRANCHES.map(b=>'<option value="'+b.id+'"'+(cb&&cb.id===b.id?' selected':'')+'>'+(en?b.en:b.ar)+'</option>').join('')+'</select>'
+   +'<div class="row2" style="margin-top:10px;"><label class="opt"><input type="radio" name="dHow" value="delivery" checked> '+(en?'Delivery':'توصيل')+'</label>'
+   +'<label class="opt"><input type="radio" name="dHow" value="pickup"> '+(en?'Pick up from branch':'استلام من الفرع')+'</label></div>'
+   +'<div id="dPay" class="paynote"></div>'
+   +'<div id="dAddr"><div class="row2"><div><label class="fl">'+(en?'City / Governorate':'المدينة / المحافظة')+'</label><input class="fi" id="dCity" value="'+esc2(city)+'"></div>'
+   +'<div><label class="fl">'+(en?'Area / district':'المنطقة / الحي')+'</label><input class="fi" id="dArea" value="'+esc2(area)+'"></div></div>'
    +'<label class="fl">'+(en?'Street & building (stores)':'الشارع ورقم المبنى (المخازن)')+'</label>'
-   +'<input class="fi" id="dStreet" value="'+esc2(street)+'" required>'
+   +'<input class="fi" id="dStreet" value="'+esc2(street)+'"></div>'
    +'<label class="fl">'+(en?'Landmark / notes (optional)':'علامة مميزة / ملاحظات (اختياري)')+'</label>'
    +'<input class="fi" id="dNotes" value="'+esc2(notes)+'">'
-   +'<button class="btn btn-accent" style="width:100%;margin-top:18px;" id="dConfirm">'+(en?'Send quote request':'إرسال طلب عرض السعر')+'</button>');
+   +'<button class="btn btn-accent" style="width:100%;margin-top:18px;" id="dConfirm">'+(en?'Confirm order':'تأكيد الطلب')+'</button>');
   $('mxD').onclick=closeM;
+  const upd=()=>{const b=BRANCHES.find(x=>x.id===$('dBranch').value);const pick=document.querySelector('input[name=dHow]:checked').value==='pickup';
+    $('dAddr').style.display=pick?'none':'';
+    $('dPay').innerHTML=b&&b.cash?'<i class="ti ti-cash"></i> '+(en?'Payment: cash on receipt. You get a detailed receipt now.':'الدفع: كاش عند الاستلام. هيظهرلك إيصال مفصّل دلوقتي.')
+      :'<i class="ti ti-file-invoice"></i> '+(en?'The sales team will confirm prices and send you a quote.':'فريق المبيعات هيأكد الأسعار ويبعتلك عرض السعر.');};
+  $('dBranch').onchange=()=>{try{localStorage.setItem('sh_branch',$('dBranch').value);}catch(e){}upd();};
+  document.querySelectorAll('input[name=dHow]').forEach(r=>r.onchange=upd); upd();
   $('dConfirm').onclick=()=>{
+    const pick=document.querySelector('input[name=dHow]:checked').value==='pickup';
     const cityVal=$('dCity').value.trim(),areaVal=$('dArea').value.trim(),streetVal=$('dStreet').value.trim(),notesVal=$('dNotes').value.trim();
-    if(!cityVal){$('dCity').focus();return;}
-    if(!areaVal){$('dArea').focus();return;}
-    if(!streetVal){$('dStreet').focus();return;}
-    place({city:cityVal,area:areaVal,street:streetVal,notes:notesVal});
+    if(!pick){if(!cityVal){$('dCity').focus();return;}if(!areaVal){$('dArea').focus();return;}if(!streetVal){$('dStreet').focus();return;}}
+    place({city:pick?'':cityVal,area:pick?'':areaVal,street:pick?'':streetVal,notes:notesVal,branch:$('dBranch').value,pickup:pick});
   };
 }
 function signupModal(){
@@ -1405,17 +1441,21 @@ function signinModal(){
 }
 async function place(addr){
   const en=lang==='en',ref='SH-'+Math.floor(100000+Math.random()*899999);
-  const items=Object.entries(cart).filter(([id])=>byId(id)).map(([id,qty])=>{const p=byId(id);return {id,name:p[2],unit:p[3],qty};});
+  const br=BRANCHES.find(x=>x.id===addr.branch)||BRANCHES[0]; const cash=!!br.cash;
+  const items=Object.entries(cart).filter(([id])=>byId(id)).map(([id,qty])=>{const p=byId(id);return {id,sku:p[5]||'',name:p[2],unit:p[3],qty,price:p[6]||0};});
   const itemCount=count();
   const addrParts=[addr.city,addr.area,addr.street].filter(Boolean);
-  let address=addrParts.join(' - ');
+  let address=addr.pickup?(en?'Pick up from ':'استلام من فرع ')+(en?br.en:br.ar):addrParts.join(' - ');
   if(addr.notes) address+=(address?' | ':'')+addr.notes;
+  const total=cash?Math.round(items.reduce((t,i)=>t+i.price*i.qty,0)*100)/100:0;
+  const subtotal=cash?Math.round(total/1.14*100)/100:0, vat=cash?Math.round((total-subtotal)*100)/100:0;
   closeCart();closeM();
-  openM('<div class="succ"><div class="ring"><i class="ti ti-loader-2" style="animation:spin 1s linear infinite;"></i></div><h3>'+(en?'Sending your request...':'جارٍ إرسال طلبك...')+'</h3></div>');
+  openM('<div class="succ"><div class="ring"><i class="ti ti-loader-2" style="animation:spin 1s linear infinite;"></i></div><h3>'+(en?'Sending your order...':'جارٍ إرسال طلبك...')+'</h3></div>');
   try{
     if(account){
       account.address=address;
-      account.addrCity=addr.city||'';account.addrArea=addr.area||'';account.addrStreet=addr.street||'';account.addrNotes=addr.notes||'';
+      if(!addr.pickup){account.addrCity=addr.city||'';account.addrArea=addr.area||'';account.addrStreet=addr.street||'';}
+      account.addrNotes=addr.notes||'';
     }
     setAccount(account);
     await safeInsert('orders',{
@@ -1425,29 +1465,43 @@ async function place(addr){
       phone: account.phone||null,
       facility: account.facility||account.name||null,
       address: address||null,
-      items,
-      subtotal: 0,
-      vat: 0,
-      total: 0,
-      payment_method: 'quote',
+      items, subtotal, vat, total,
+      payment_method: cash?'cash':'quote',
+      branch: br.id, pickup: !!addr.pickup,
       lang
     });
     cart={};sync();
-    openM('<div class="succ"><div class="ring"><i class="ti ti-check"></i></div><h3>'+(en?'Request received':'تم استلام طلبك')+'</h3>'
-     +'<p>'+(en?'Thank you, ':'شكرًا، ')+esc2(account.name||account.email)+'. '+(en?'Our sales team will send you a quote shortly.':'سيرسل لك فريق المبيعات عرض السعر قريبًا.')+'</p>'
-     +'<div class="refchip"><i class="ti ti-receipt"></i> <span class="num">'+ref+'</span></div>'
-     +'<div class="sumcard">'
-       +'<div class="sumrow"><span>'+(en?'Items':'عدد الأصناف')+'</span><b class="num">'+itemCount+'</b></div>'
-       +'<div class="sumrow"><span>'+(en?'Delivery to':'التسليم إلى')+'</span><b>'+esc2(address||'—')+'</b></div>'
-     +'</div>'
-     +'<div class="btnrow"><button class="btn btn-navy" id="dn">'+(en?'Back to products':'العودة للأصناف')+'</button></div></div>');
-    $('dn').onclick=()=>{closeM();goTo('catalog');};
+    showReceipt({ref,date:new Date(),br,cash,items,itemCount,address,subtotal,vat,total,pickup:!!addr.pickup});
   }catch(err){
     console.error(err);
     closeM();
     openCart();
-    toast(en?'Could not send the request — please try again.':'تعذّر إرسال الطلب — برجاء المحاولة مرة أخرى.');
+    toast(en?'Could not send the order — please try again.':'تعذّر إرسال الطلب — برجاء المحاولة مرة أخرى.');
   }
+}
+function money(n){return Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function showReceipt(o){
+  const en=lang==='en';
+  const d=o.date.toLocaleString(en?'en-GB':'ar-EG',{dateStyle:'medium',timeStyle:'short'});
+  const rows=o.items.map(i=>'<tr><td>'+esc2(i.name)+'<small>'+esc2(i.unit||'')+'</small></td><td class="n">'+i.qty+'</td>'+(o.cash?'<td class="n">'+money(i.price)+'</td><td class="n">'+money(i.price*i.qty)+'</td>':'')+'</tr>').join('');
+  const msg=(en?'New order ':'طلب جديد ')+o.ref+'\n'+(en?'Branch: ':'الفرع: ')+(en?o.br.en:o.br.ar)+'\n'+(account?(account.facility||account.name||'')+' - '+(account.phone||''):'')+'\n'
+    +o.items.map(i=>'- '+i.name+' × '+i.qty+' '+(i.unit||'')).join('\n')+(o.cash?'\n'+(en?'Total (cash): ':'الإجمالي كاش: ')+money(o.total)+(en?' EGP':' ج.م'):'');
+  openM('<div class="rcpt" id="rcpt">'
+   +'<div class="rhead"><img src="el-sherif-logo-nav.webp" alt=""><div><b>'+(en?'El Sherif Supplies':'الشريف للتوريدات')+'</b><span>'+(en?'Branch: ':'فرع ')+(en?o.br.en:o.br.ar)+'</span></div><button class="xbtn" id="rx" aria-label="Close"><i class="ti ti-x"></i></button></div>'
+   +'<div class="rok"><i class="ti ti-circle-check"></i><h3>'+(en?'Order received':'تم استلام طلبك')+'</h3><p>'+(en?'The branch will call you to confirm.':'الفرع هيكلمك يأكد الطلب وميعاد الاستلام.')+'</p>'
+   +'<div class="rref num">'+o.ref+'</div><small>'+d+'</small></div>'
+   +'<div class="rgrid"><div><span>'+(en?'Customer':'العميل')+'</span><b>'+esc2((account&&(account.facility||account.name))||'—')+'</b></div>'
+   +'<div><span>'+(en?'Phone':'الموبايل')+'</span><b class="num">'+esc2((account&&account.phone)||'—')+'</b></div>'
+   +'<div><span>'+(en?'Receiving':'الاستلام')+'</span><b>'+esc2(o.address||'—')+'</b></div>'
+   +'<div><span>'+(en?'Payment':'الدفع')+'</span><b>'+(o.cash?(en?'Cash on receipt':'كاش عند الاستلام'):(en?'Quote from sales':'عرض سعر من المبيعات'))+'</b></div></div>'
+   +'<table class="rtab"><thead><tr><th>'+(en?'Item':'الصنف')+'</th><th>'+(en?'Qty':'الكمية')+'</th>'+(o.cash?'<th>'+(en?'Price':'السعر')+'</th><th>'+(en?'Total':'الإجمالي')+'</th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table>'
+   +(o.cash?'<div class="rtot"><div><span>'+(en?'Before VAT':'قبل الضريبة')+'</span><b class="num">'+money(o.subtotal)+'</b></div><div><span>'+(en?'VAT 14%':'ضريبة القيمة المضافة 14%')+'</span><b class="num">'+money(o.vat)+'</b></div>'
+     +'<div class="big"><span>'+(en?'Amount due (cash)':'المطلوب كاش')+'</span><b class="num">'+money(o.total)+' '+(en?'EGP':'ج.م')+'</b></div><em>'+(en?'Not paid yet · pay on receipt':'لم يُدفع بعد · الدفع عند الاستلام')+'</em></div>'
+     :'<div class="rtot"><div><span>'+(en?'Items':'عدد الأصناف')+'</span><b class="num">'+o.itemCount+'</b></div><em>'+(en?'Prices will be confirmed in the quote':'الأسعار هتتأكد في عرض السعر')+'</em></div>')
+   +'<div class="rbtns"><a class="btn rwa" target="_blank" rel="noopener" href="https://wa.me/'+o.br.wa+'?text='+encodeURIComponent(msg)+'"><i class="ti ti-brand-whatsapp"></i> '+(en?'Send receipt to the branch on WhatsApp':'ابعت الإيصال للفرع على واتساب')+'</a>'
+   +'<div class="row2"><button class="btn btn-navy" id="rPrint"><i class="ti ti-printer"></i> '+(en?'Print / save':'اطبع / احفظ')+'</button><a class="btn rcall" href="tel:+'+o.br.wa+'"><i class="ti ti-phone"></i> '+(en?'Call the branch':'اتصل بالفرع')+'</a></div>'
+   +'<button class="btn" id="rBack" style="width:100%">'+(en?'Back to products':'العودة للأصناف')+'</button></div></div>');
+  $('rx').onclick=closeM; $('rBack').onclick=()=>{closeM();goTo('catalog');}; $('rPrint').onclick=()=>window.print();
 }
 
 /* ══════ MISC ══════ */
