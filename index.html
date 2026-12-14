@@ -433,6 +433,30 @@ footer{background:var(--deep);color:rgba(255,255,255,.6);padding:52px 0 24px;}
 @media(max-width:560px){.pgrid{grid-template-columns:1fr 1fr !important;gap:10px}.pcard{padding:11px}.pimg{margin:-3px -3px 10px}.pcard .pname{font-size:13.5px;line-height:1.45}.pcard .addb{font-size:12.5px;padding:8px 6px}}
 
 /* receipt + branch */
+.bgrid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bc2{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:4px;transition:.2s;box-shadow:0 18px 40px -30px rgba(14,30,51,.35)}
+.bc2:hover{transform:translateY(-3px);border-color:var(--accent)}
+.bc2 .bt{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.bc2 .ic{width:48px;height:48px;border-radius:14px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
+.bc2.hq .ic{background:var(--accent)}.bc2 .flag{font-size:11px;font-weight:700;background:var(--accent);color:#fff;padding:3px 10px;border-radius:99px}
+.bc2 h4{font-size:21px;margin:0}.bc2 small{color:var(--muted);font-size:13.5px}
+.bgo{margin-top:14px;align-self:flex-start;background:none;border:1.5px solid var(--line);border-radius:10px;padding:9px 14px;font:inherit;font-size:13.5px;font-weight:700;color:var(--accent-d);cursor:pointer;display:inline-flex;gap:6px;align-items:center;min-height:44px}
+.bgo:hover{border-color:var(--accent)}
+@media(max-width:900px){.bgrid2{grid-template-columns:1fr 1fr}}@media(max-width:520px){.bgrid2{grid-template-columns:1fr 1fr;gap:10px}.bc2{padding:16px}.bc2 h4{font-size:18px}.bgo{font-size:12.5px;padding:8px 10px}}
+.qin{width:64px;text-align:center;border:1.5px solid var(--line);border-radius:8px;font:inherit;font-weight:700;padding:6px 2px;background:#fff;-moz-appearance:textfield}
+.qin::-webkit-outer-spin-button,.qin::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.qchips{display:flex;gap:6px;margin-top:6px}.qchips button{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:4px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;color:var(--navy)}
+.myord{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:13.5px;font-weight:700;color:var(--navy);cursor:pointer}
+@media(max-width:700px){.myord span{display:none}}
+.prof .phead{display:flex;align-items:center;gap:12px;margin-bottom:14px}.prof .phead>div:nth-child(2){flex:1}.prof .phead h3{margin:0}.prof .phead span{color:var(--muted);font-size:13px}
+.prof .av{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.ptabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--paper);padding:5px;border-radius:12px;margin-bottom:14px}
+.ptabs button{border:0;background:none;border-radius:9px;padding:10px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}.ptabs button.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.ordc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}.ordc .ot{display:flex;justify-content:space-between;align-items:center}
+.ordc .st{font-size:12px;background:#E7F4EC;color:#1E6B40;border-radius:99px;padding:3px 10px}.ordc .om{color:var(--muted);font-size:13px;margin:4px 0 8px}
+.ordc .ob{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.ordc .ob>span{display:flex;gap:6px}
+.btn-mini{border:1.5px solid var(--navy);background:var(--navy);color:#fff;border-radius:9px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.btn-mini.alt{background:#fff;color:var(--navy)}
+
 html,body{overflow-x:clip}
 .opt{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;cursor:pointer}
 .paynote{margin-top:12px;background:var(--paper);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--ink)}
@@ -514,6 +538,7 @@ html,body{overflow-x:clip}
       <button class="lang" id="langBtn">EN</button>
       <button class="acct" id="acctBtn" data-i="createacct">إنشاء حساب</button>
       <div class="user" id="userBox" style="display:none;cursor:pointer;" role="button" tabindex="0"><i class="ti ti-user-check"></i><span id="userName"></span><i class="ti ti-chevron-down" style="font-size:12px;opacity:.6;"></i></div>
+      <button class="myord" id="myOrdBtn" style="display:none"><i class="ti ti-receipt"></i><span data-i="myord">طلباتي</span></button>
       <button class="cartb" id="cartBtn" aria-label="Request list"><i class="ti ti-clipboard-list"></i><span class="badge" id="badge">0</span></button>
       <button class="burger" id="burger" aria-label="Menu"><i class="ti ti-menu-2"></i></button>
     </div>
@@ -644,14 +669,14 @@ html,body{overflow-x:clip}
       <h2 data-i="br_h">قريبون منك في كل مكان</h2>
       <p data-i="br_p">فروع في القاهرة والسويس وشرم الشيخ والغردقة ومرسى علم، ومصانعنا الخاصة وراء كل توريدة.</p>
     </div>
-    <div class="bgrid">
-      <div class="bc hq"><span class="flag" data-i="b_hq">المقر الرئيسي</span><div class="ic"><i class="ti ti-building-skyscraper"></i></div><h4 data-i="b1">القاهرة</h4><small data-i="b1s">جسر السويس</small></div>
-      <div class="bc"><div class="ic"><i class="ti ti-building-store"></i></div><h4 data-i="b2">القاهرة</h4><small data-i="b2s">فرع وسط البلد</small></div>
-      <div class="bc"><div class="ic"><i class="ti ti-anchor"></i></div><h4 data-i="b3">شرم الشيخ</h4><small data-i="b_br1">فرع</small></div>
-      <div class="bc"><div class="ic"><i class="ti ti-sun"></i></div><h4 data-i="b4">الغردقة</h4><small data-i="b_br2">فرع</small></div>
-      <div class="bc"><div class="ic"><i class="ti ti-umbrella"></i></div><h4 data-i="b5">مرسى علم</h4><small data-i="b_br3">فرع</small></div>
-      <div class="bc"><div class="ic"><i class="ti ti-ship"></i></div><h4 data-i="b6">السويس</h4><small data-i="b_br4">فرع جديد</small></div>
-    </div>
+    <div class="bgrid2">
+      <div class="bc2 hq"><div class="bt"><div class="ic"><i class="ti ti-building-skyscraper"></i></div><span class="flag" data-i="b_hq">المقر الرئيسي</span></div><h4 data-i="b1">القاهرة</h4><small data-i="b1s">جسر السويس</small><button class="bgo" data-br="cairo"><span data-i="b_go">اطلب من الفرع</span> <i class="ti ti-arrow-left"></i></button></div>
+      <div class="bc2"><div class="bt"><div class="ic"><i class="ti ti-building-store"></i></div></div><h4 data-i="b2">القاهرة</h4><small data-i="b2s">فرع وسط البلد</small><button class="bgo" data-br="cairo"><span data-i="b_go">اطلب من الفرع</span> <i class="ti ti-arrow-left"></i></button></div>
+      <div class="bc2"><div class="bt"><div class="ic"><i class="ti ti-ship"></i></div></div><h4 data-i="b6">السويس</h4><small data-i="b_br4">فرع جديد · قطاعي وجملة · كاش</small><button class="bgo" data-br="suez"><span data-i="b_go">اطلب من الفرع</span> <i class="ti ti-arrow-left"></i></button></div>
+      <div class="bc2"><div class="bt"><div class="ic"><i class="ti ti-anchor"></i></div></div><h4 data-i="b3">شرم الشيخ</h4><small data-i="b_br1">فرع جنوب سيناء</small><button class="bgo" data-br="sharm"><span data-i="b_go">اطلب من الفرع</span> <i class="ti ti-arrow-left"></i></button></div>
+      <div class="bc2"><div class="bt"><div class="ic"><i class="ti ti-sun"></i></div></div><h4 data-i="b4">الغردقة</h4><small data-i="b_br2">فرع البحر الأحمر</small><button class="bgo" data-br="hurghada"><span data-i="b_go">اطلب من الفرع</span> <i class="ti ti-arrow-left"></i></button></div>
+      <div class="bc2"><div class="bt"><div class="ic"><i class="ti ti-umbrella"></i></div></div><h4 data-i="b5">مرسى علم</h4><small data-i="b_br3">فرع البحر الأحمر</small><button class="bgo" data-br="marsa"><span data-i="b_go">اطلب من الفرع</span> <i class="ti ti-arrow-left"></i></button></div>
+      </div>
     <div class="factory">
       <div class="ic"><i class="ti ti-building-factory-2"></i></div>
       <div><h3 data-i="fac_h">مصانعنا الخاصة</h3><p data-i="fac_p">لدينا مصانعنا الخاصة، فنتحكّم في الجودة والكميات ومواعيد التوريد من المصدر مباشرة — وهذا ما يجعل التزامنا أمام عملائنا أقوى.</p></div>
@@ -849,7 +874,7 @@ html,body{overflow-x:clip}
   <div class="dbody" id="dbody"></div>
   <div class="dfoot" id="dfoot" style="display:none;">
     <div class="dline"><span id="lineItems"></span><span data-i="freeship">التسليم بمخازنكم</span></div>
-    <div class="dnote" data-i="cnote2">بعد إرسال الطلب، يرسل لك فريق المبيعات عرض السعر.</div>
+    <div class="dnote" data-i="cnote2">اكتب الكمية اللي محتاجها في الخانة، أو استخدم +10 و+50 و+100. هتختار الفرع وطريقة الاستلام في الخطوة الجاية.</div>
     <button class="btn btn-accent" style="width:100%;" id="coBtn" data-i="sendorder">إرسال طلب عرض سعر</button>
   </div>
 </aside>
@@ -1060,7 +1085,7 @@ const EN={
  t3h:'Own fleet and warehouse team',t3p:'Our trucks and our people — we control timing and urgent orders.',
  t4h:'Recurring supply & contracts',t4p:'Weekly or monthly schedules and annual contracts — talk to the sales team.',
  eb_br:'Branches & factories',br_h:'Close to you, wherever you are',br_p:'Branches in Cairo, Suez, Sharm El Sheikh, Hurghada and Marsa Alam — and our own factories behind every delivery.',
- b_hq:'Head office',b1:'Cairo',b1s:'Gesr El Suez',b2:'Cairo',b2s:'Downtown branch',b3:'Sharm El Sheikh',b4:'Hurghada',b5:'Marsa Alam',b_br1:'Branch',b_br2:'Branch',b_br3:'Branch',b6:'Suez',b_br4:'New branch',
+ b_hq:'Head office',b1:'Cairo',b1s:'Gesr El Suez',b2:'Cairo',b2s:'Downtown branch',b3:'Sharm El Sheikh',b4:'Hurghada',b5:'Marsa Alam',b_br1:'South Sinai branch',b_br2:'Red Sea branch',b_br3:'Red Sea branch',b6:'Suez',b_go:'Order from this branch',myord:'My orders',b_br4:'New · retail & wholesale · cash',
  fac_h:'Our own factories',fac_p:'We own our factories, so we control quality, quantities and lead times at the source — which makes our commitment to customers stronger.',
  bnote:'To get the address of any branch or to visit, call us on 01227342967',
  eb4:'Who we supply',ah:'From major hotels to the café down the street',
@@ -1097,7 +1122,7 @@ const EN={
  welcome:'Welcome to El Sherif Supplies',pkh:'Supplying which kind of business?',pkp:"We'll take you straight to the right place.",
  pk1h:'Hotel or resort',pk1p:'Recurring supply on contract with a dedicated account manager. Our sales team will reach out.',pk1g:'Talk to the sales team →',
  pk2h:'Restaurant, café or patisserie',pk2p:'Browse the products and set your own quantities.',pk2g:'Open the products →',
- cart:'Your request list',freeship:'Delivered to your stores',cnote2:'After you send your request, the sales team will send you a quote.',sendorder:'Send quote request',
+ cart:'Your request list',freeship:'Delivered to your stores',cnote2:'Type the quantity you need, or use +10, +50, +100. You choose the branch and pickup or delivery next.',sendorder:'Send quote request',
  ph_q:'Search by item name...',ph_f1:'Hotel / restaurant / café',ph_f2:'Name',ph_f4:'Items and quantities required...'
 };
 const AR={};
@@ -1172,31 +1197,45 @@ $('pkB').onclick=()=>leavePicker('catalog');
 function setAccount(a){
   account=a;
   const disp=a.facility||a.name;
-  $('acctBtn').style.display='none';$('userBox').style.display='flex';$('userName').textContent=disp;
+  $('acctBtn').style.display='none';$('userBox').style.display='flex';$('userName').textContent=disp;$('myOrdBtn').style.display='';
   $('mmAcct').textContent=(lang==='en'?'Signed in as ':'مسجّل الدخول باسم ')+disp;
   try{localStorage.setItem('purifex_account',JSON.stringify(a));}catch(e){}
 }
 function signOut(){
   account=null;
   try{localStorage.removeItem('purifex_account');}catch(e){}
-  $('acctBtn').style.display='';$('userBox').style.display='none';
+  $('acctBtn').style.display='';$('userBox').style.display='none';$('myOrdBtn').style.display='none';
   $('mmAcct').textContent=lang==='en'?EN.createacct:AR.createacct;
   closeM();
   toast(lang==='en'?'Signed out':'تم تسجيل الخروج');
 }
-function accountModal(){
-  const en=lang==='en',disp=account.facility||account.name;
-  openM('<div class="mtop"><div><h3>'+(en?'Your account':'حسابك')+'</h3>'
-   +'<p class="ms">'+(en?'Signed in as ':'مسجّل الدخول باسم ')+esc2(disp)+'</p></div>'
+function myOrders(){try{const e=account&&account.email;return JSON.parse(localStorage.getItem('sh_orders')||'[]').filter(o=>!e||!o.email||o.email===e);}catch(x){return [];}}
+function accountModal(tab){
+  const en=lang==='en',disp=account.facility||account.name,orders=myOrders();
+  const ini=(disp||'?').trim().slice(0,1);
+  const list=orders.length?orders.map((o,i)=>{const b=BRANCHES.find(x=>x.id===o.br)||BRANCHES[0];const d=new Date(o.date).toLocaleDateString(en?'en-GB':'ar-EG',{day:'numeric',month:'short',year:'numeric'});
+     return '<div class="ordc"><div class="ot"><b class="num">'+o.ref+'</b><span class="st">'+(en?'Sent to branch':'اتبعت للفرع')+'</span></div>'
+      +'<div class="om">'+d+' · '+(en?b.en:b.ar)+' · <span class="num">'+o.itemCount+'</span> '+(en?'items':'صنف')+'</div>'
+      +'<div class="ob"><b>'+(o.cash?money(o.total)+(en?' EGP cash':' ج.م كاش'):(en?'Quote request':'طلب عرض سعر'))+'</b>'
+      +'<span><button class="btn-mini" data-vo="'+i+'">'+(en?'View':'عرض الطلب')+'</button><button class="btn-mini alt" data-ro="'+i+'">'+(en?'Order again':'اطلب تاني')+'</button></span></div></div>';}).join('')
+    :'<div class="dempty" style="padding:22px 0">'+(en?'No orders yet.':'لسه مفيش طلبات.')+'</div>';
+  openM('<div class="prof"><div class="phead"><div class="av">'+esc2(ini)+'</div><div><h3>'+esc2(disp)+'</h3><span>'+esc2(account.name&&account.name!==disp?account.name:(en?'Customer account':'حساب عميل'))+'</span></div>'
    +'<button class="xbtn" id="mxAcc" aria-label="Close"><i class="ti ti-x"></i></button></div>'
-   +'<div style="font-size:13.5px;color:var(--muted);line-height:2;margin-bottom:18px;">'
-   +(account.email?'<div><i class="ti ti-mail"></i> '+esc2(account.email)+'</div>':'')
-   +(account.phone?'<div><i class="ti ti-phone"></i> <span class="num">'+esc2(account.phone)+'</span></div>':'')
-   +(account.address?'<div><i class="ti ti-map-pin"></i> '+esc2(account.address)+'</div>':'')
-   +'</div>'
-   +'<button class="btn btn-out" style="width:100%;" id="soBtn">'+(en?'Sign out':'تسجيل الخروج')+'</button>');
-  $('mxAcc').onclick=closeM;
-  $('soBtn').onclick=signOut;
+   +'<div class="ptabs"><button id="ptO" class="'+(tab!=='info'?'on':'')+'">'+(en?'My orders':'طلباتي')+' <span class="num">'+orders.length+'</span></button><button id="ptI" class="'+(tab==='info'?'on':'')+'">'+(en?'My details':'بياناتي')+'</button></div>'
+   +'<div id="pO" style="'+(tab==='info'?'display:none':'')+'">'+list+'</div>'
+   +'<form id="pI" style="'+(tab==='info'?'':'display:none')+'">'
+   +'<label class="fl">'+(en?'Company / hotel':'اسم المنشأة')+'</label><input class="fi" id="pF" value="'+esc2(account.facility||'')+'">'
+   +'<label class="fl">'+(en?'Contact person':'المسؤول')+'</label><input class="fi" id="pN" value="'+esc2(account.name||'')+'">'
+   +'<div class="row2"><div><label class="fl">'+(en?'Phone':'الموبايل')+'</label><input class="fi" id="pT" type="tel" value="'+esc2(account.phone||'')+'"></div>'
+   +'<div><label class="fl">'+(en?'Email':'البريد')+'</label><input class="fi" id="pE" type="email" value="'+esc2(account.email||'')+'"></div></div>'
+   +'<label class="fl">'+(en?'Address':'العنوان')+'</label><input class="fi" id="pA" value="'+esc2(account.address||'')+'">'
+   +'<button class="btn btn-accent" type="submit" style="width:100%;margin-top:16px">'+(en?'Save':'حفظ البيانات')+'</button></form>'
+   +'<button class="btn btn-out" style="width:100%;margin-top:12px" id="soBtn">'+(en?'Sign out':'تسجيل الخروج')+'</button></div>');
+  $('mxAcc').onclick=closeM; $('soBtn').onclick=signOut;
+  $('ptO').onclick=()=>accountModal('orders'); $('ptI').onclick=()=>accountModal('info');
+  $('pI').onsubmit=e=>{e.preventDefault();setAccount(Object.assign({},account,{facility:$('pF').value.trim(),name:$('pN').value.trim(),phone:$('pT').value.trim(),email:$('pE').value.trim(),address:$('pA').value.trim()}));toast(en?'Saved':'تم الحفظ');accountModal('info');};
+  document.querySelectorAll('[data-vo]').forEach(bt=>bt.onclick=()=>{const o=orders[+bt.dataset.vo];showReceipt(Object.assign({},o,{date:new Date(o.date),br:BRANCHES.find(x=>x.id===o.br)||BRANCHES[0]}));});
+  document.querySelectorAll('[data-ro]').forEach(bt=>bt.onclick=()=>{const o=orders[+bt.dataset.ro];let n=0;o.items.forEach(it=>{if(byId(it.id)){cart[it.id]=(cart[it.id]||0)+it.qty;n++;}});sync();closeM();openCart();toast(en?'Added to your list':'اتضافت الأصناف لطلبك');});
 }
 function esc2(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function loadSavedAccount(){
@@ -1217,7 +1256,8 @@ async function safeInsert(table,payload){
 }
 function reopenGate(){setGate('signup');gate.classList.remove('out');document.body.classList.add('locked');site.classList.add('blurred');}
 $('acctBtn').onclick=reopenGate;
-$('userBox').onclick=accountModal;
+$('userBox').onclick=()=>accountModal('info');
+$('myOrdBtn').onclick=()=>accountModal('orders');
 $('userBox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();accountModal();}});
 $('mmAcct').onclick=e=>{e.preventDefault();$('mm').classList.remove('open');account?accountModal():reopenGate();};
 
@@ -1306,7 +1346,7 @@ function render(reset){
   $('pgrid').innerHTML=slice.map(p=>{
     const id=p[4],q=cart[id]||0;
     const ctrl=q>0
-      ?'<div class="step"><button data-d="'+id+'" aria-label="-">−</button><span class="num">'+q+'</span><button data-u="'+id+'" aria-label="+">+</button></div>'
+      ?'<div class="step"><button data-d="'+id+'" aria-label="-">−</button><input class="qin num" type="number" inputmode="numeric" min="0" value="'+q+'" data-q="'+id+'" aria-label="'+(lang==='en'?'Quantity':'الكمية')+'"><button data-u="'+id+'" aria-label="+">+</button></div>'
       :'<button class="btn addb" data-u="'+id+'"><i class="ti ti-plus"></i> '+(lang==='en'?'Add to request':'أضف للطلب')+'</button>';
     const ph=pimg(p[2],p[5]);
     return '<div class="pcard'+(q?' has':'')+'">'+(ph?'<div class="pimg"><img src="'+ph+'" alt="'+p[2].replace(/"/g,'&quot;')+'" loading="lazy" width="320" height="320"></div>':'<div class="pimg ph"><img src="el-sherif-logo-nav.webp" alt=""><span>'+(lang==='en'?'Photo coming soon':'الصورة قريبًا')+'</span></div>')+'<div class="pcat">'+catName(cat(p[0]))+'</div>'
@@ -1324,7 +1364,8 @@ function add(id,quiet){cart[id]=(cart[id]||0)+1;sync();if(!quiet)toast((lang==='
 function dec(id){if(!cart[id])return;cart[id]--;if(cart[id]<=0)delete cart[id];sync();}
 function del(id){delete cart[id];sync();}
 function sync(){render();renderCart();badge();}
-const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const count=()=>Object.keys(cart).length;
+const units=()=>Object.values(cart).reduce((a,b)=>a+b,0);
 function badge(){const n=count(),b=$('badge');b.textContent=n;b.classList.toggle('on',n>0);}
 function renderCart(){
   const ids=Object.keys(cart).filter(id=>byId(id));
@@ -1334,14 +1375,19 @@ function renderCart(){
   }
   $('dbody').innerHTML=ids.map(id=>{const p=byId(id),q=cart[id];
     return '<div class="citem"><div class="m"><div class="n">'+p[2]+'</div><div class="u">'+p[3]+'</div></div><div class="cact"><div class="cstep">'
-      +'<button data-d="'+id+'" aria-label="-">−</button><span class="num">'+q+'</span><button data-u="'+id+'" aria-label="+">+</button></div>'
+      +'<button data-d="'+id+'" aria-label="-">−</button><input class="qin num" type="number" inputmode="numeric" min="0" value="'+q+'" data-q="'+id+'" aria-label="'+(lang==='en'?'Quantity':'الكمية')+'"><button data-u="'+id+'" aria-label="+">+</button></div>'
+      +'<div class="qchips"><button data-plus="'+id+'" data-n="10">+10</button><button data-plus="'+id+'" data-n="50">+50</button><button data-plus="'+id+'" data-n="100">+100</button></div>'
       +'<button class="rm" data-x="'+id+'">'+(lang==='en'?'Remove':'حذف')+'</button></div></div>';}).join('');
-  $('lineItems').innerHTML='<span class="num">'+count()+'</span> '+(lang==='en'?'items':'صنف');
-  $('coBtn').innerHTML=account?(lang==='en'?'Send quote request':'إرسال طلب عرض سعر'):(lang==='en'?'Create account & send request':'إنشاء حساب وإرسال الطلب');
+  $('lineItems').innerHTML='<span class="num">'+count()+'</span> '+(lang==='en'?'items · ':'صنف · ')+'<span class="num">'+units()+'</span> '+(lang==='en'?'units':'وحدة');
+  $('coBtn').innerHTML=account?(lang==='en'?'Continue to order':'متابعة الطلب'):(lang==='en'?'Create account & order':'إنشاء حساب ومتابعة الطلب');
   $('dfoot').style.display='block';
 }
 $('dbody').onclick=e=>{const u=e.target.closest('[data-u]'),d=e.target.closest('[data-d]'),x=e.target.closest('[data-x]');
+  const pl=e.target.closest('[data-plus]');if(pl){setQty(pl.dataset.plus,(cart[pl.dataset.plus]||0)+Number(pl.dataset.n));return;}
   if(u)add(u.dataset.u,true);if(d)dec(d.dataset.d);if(x)del(x.dataset.x);};
+function setQty(id,n){n=Math.max(0,Math.floor(Number(n)||0));if(n>99999)n=99999;if(n)cart[id]=n;else delete cart[id];sync();}
+['pgrid','dbody'].forEach(k=>{$(k).addEventListener('change',e=>{const q=e.target.closest('[data-q]');if(q)setQty(q.dataset.q,q.value);});
+  $(k).addEventListener('keydown',e=>{const q=e.target.closest('[data-q]');if(q&&e.key==='Enter'){e.preventDefault();q.blur();}});});
 function openCart(){$('drawer').classList.add('in');$('ov').classList.add('in');}
 function closeCart(){$('drawer').classList.remove('in');$('ov').classList.remove('in');}
 $('cartBtn').onclick=openCart;$('dClose').onclick=closeCart;$('ov').onclick=closeCart;
@@ -1471,7 +1517,9 @@ async function place(addr){
       lang
     });
     cart={};sync();
-    showReceipt({ref,date:new Date(),br,cash,items,itemCount,address,subtotal,vat,total,pickup:!!addr.pickup});
+    const rec={ref,date:new Date().toISOString(),br:br.id,cash,items,itemCount,address,subtotal,vat,total,pickup:!!addr.pickup,email:account.email||''};
+    try{const h=JSON.parse(localStorage.getItem('sh_orders')||'[]');h.unshift(rec);localStorage.setItem('sh_orders',JSON.stringify(h.slice(0,50)));}catch(e){}
+    showReceipt(Object.assign({},rec,{date:new Date(rec.date),br}));
   }catch(err){
     console.error(err);
     closeM();
@@ -1504,6 +1552,7 @@ function showReceipt(o){
   $('rx').onclick=closeM; $('rBack').onclick=()=>{closeM();goTo('catalog');}; $('rPrint').onclick=()=>window.print();
 }
 
+document.querySelectorAll('[data-br]').forEach(bt=>bt.onclick=()=>{const b=BRANCHES.find(x=>x.id===bt.dataset.br);try{localStorage.setItem('sh_branch',b.id);}catch(e){}goTo('catalog');toast((lang==='en'?'Your order will go to ':'طلبك هيروح لفرع ')+(lang==='en'?b.en:b.ar));});
 /* ══════ MISC ══════ */
 $('burger').onclick=()=>{const o=$('mm').classList.toggle('open');$('burger').innerHTML=o?'<i class="ti ti-x"></i>':'<i class="ti ti-menu-2"></i>';};
 $('mm').querySelectorAll('a').forEach(a=>a.onclick=()=>{$('mm').classList.remove('open');$('burger').innerHTML='<i class="ti ti-menu-2"></i>';});
