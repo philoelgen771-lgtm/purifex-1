@@ -140,7 +140,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-
 /* ── HERO ── */
 .hero{position:relative;background:var(--cream);overflow:hidden;isolation:isolate;}
 .hero-photo{position:absolute;inset-block:0;inset-inline-end:0;width:54%;z-index:-1;}
-.hero-photo img,.hero-photo .ph{width:100%;height:100%;object-fit:cover;display:block;}
+.hero-photo img,.hero-photo .ph{width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block;}
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(247,242,233,0) 45%,rgba(247,242,233,.85) 85%,var(--cream) 100%),linear-gradient(to top,var(--cream) 0,rgba(247,242,233,0) 22%);}
 html[dir=ltr] .hero-photo::after{background:linear-gradient(to left,rgba(247,242,233,0) 45%,rgba(247,242,233,.85) 85%,var(--cream) 100%),linear-gradient(to top,var(--cream) 0,rgba(247,242,233,0) 22%);}
 .hero-photo .ph{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;padding:24px;background:linear-gradient(135deg,#EFE5D2,#E4D6BC);}
@@ -311,17 +311,17 @@ html[dir=ltr] .hero-photo::after{background:linear-gradient(to left,rgba(247,242
 .ac.a h3{color:#fff;}
 .ac p{font-size:14px;margin-bottom:14px;max-width:420px;}
 .ac.a p{color:rgba(255,255,255,.72);}
-.ac ul{list-style:none;margin-bottom:22px;align-self:flex-end;width:60%;}
+.ac ul{list-style:none;margin-bottom:22px;align-self:flex-start;width:56%;position:relative;z-index:1;}
 html[dir=rtl] .ac ul{align-self:flex-end;}
 .ac li{display:flex;gap:8px;font-size:13.5px;margin-bottom:7px;line-height:1.5;}
 .ac.a li{color:rgba(255,255,255,.9);}
 .ac li i{color:var(--gold);flex-shrink:0;margin-top:2px;}
 .ac.b li i{color:var(--accent);}
 .ac .btn{align-self:flex-end;margin-top:auto;}
-.ac .apic{position:absolute;inset-inline-start:0;bottom:0;width:42%;height:62%;object-fit:cover;-webkit-mask-image:linear-gradient(to top,#000 40%,transparent),linear-gradient(to right,#000 55%,transparent);mask-image:radial-gradient(ellipse 100% 100% at 0% 100%,#000 55%,transparent 100%);}
+.ac .apic{position:absolute;inset-inline-start:0;bottom:0;width:42%;height:64%;object-fit:cover;-webkit-mask-image:linear-gradient(to top,#000 40%,transparent),linear-gradient(to right,#000 55%,transparent);mask-image:radial-gradient(ellipse 100% 100% at 0% 100%,#000 55%,transparent 100%);}
 html[dir=rtl] .ac .apic{-webkit-mask-image:radial-gradient(ellipse 100% 100% at 0% 100%,#000 55%,transparent 100%);}
 html[dir=ltr] .ac .apic{-webkit-mask-image:radial-gradient(ellipse 100% 100% at 100% 100%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 100% 100% at 100% 100%,#000 55%,transparent 100%);}
-.ac.a .apic{opacity:.85;}
+.ac.a .apic{opacity:.92;}
 @media(max-width:780px){.agrid{grid-template-columns:1fr;}.ac ul{width:100%;}.ac{padding:24px 20px 200px;}.ac .apic{width:100%;height:190px;-webkit-mask-image:linear-gradient(to top,#000 50%,transparent)!important;mask-image:linear-gradient(to top,#000 50%,transparent)!important;}.ac .btn{position:relative;z-index:1;align-self:stretch;}}
 
 /* ── WAREHOUSE & FLEET (dark band) ── */
@@ -570,6 +570,49 @@ html[dir=rtl] .drawer{right:auto;left:0;transform:translateX(-102%);box-shadow:2
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,180%);background:var(--navy);color:#fff;padding:13px 22px;border-radius:14px;font-size:14px;font-weight:600;z-index:400;transition:transform .4s cubic-bezier(.22,1,.36,1);display:flex;align-items:center;gap:9px;box-shadow:0 20px 40px -14px rgba(14,30,51,.55);max-width:90vw;border-bottom:3px solid var(--gold);}
 .toast{visibility:hidden;}.toast.in{transform:translate(-50%,0);visibility:visible;}
 .toast i{color:var(--gold);flex-shrink:0;}
+.ptile .plogo{flex:none;width:58px;height:44px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:8px;}
+.ptile .plogo img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
+.ptile.haslogo{flex-direction:column;justify-content:flex-start;text-align:center;gap:6px;padding:10px 6px 9px;}.ptile.haslogo .plogo{width:100%;height:42px;}.ptile.haslogo div{width:100%;}.ptile.haslogo b{font-size:12.5px;}.ptile.haslogo small{text-align:center;text-transform:uppercase;letter-spacing:.03em;font-size:9.5px;}
+
+@media(max-width:560px){.ptile .plogo{width:50px;height:40px;}}
+
+/* ── FOOTER (navy, like reference) ── */
+.fx{position:relative;overflow:hidden;background:linear-gradient(180deg,#0E1E33 0,#0B1829 100%);color:rgba(255,255,255,.7);border-top:4px solid var(--gold);padding:64px 0 24px;isolation:isolate;}
+.fx-map{position:absolute;top:10px;inset-inline-start:0;width:420px;opacity:.55;z-index:-1;pointer-events:none;direction:ltr;}
+.fx-map .land{fill:rgba(201,164,92,.05);stroke:rgba(201,164,92,.35);stroke-width:1.4;}
+.fx-map .river{fill:none;stroke:rgba(201,164,92,.3);stroke-width:1.6;}
+.fx-map .pin circle{fill:var(--gold);}
+.fx-map .pin .halo{fill:rgba(201,164,92,.25);}
+.fx-h{color:#fff;text-align:center;font-size:clamp(24px,3vw,34px);margin-bottom:34px;}
+.fx4{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;text-align:center;margin-bottom:46px;}
+.fxi i{font-size:30px;color:var(--gold);display:inline-flex;width:58px;height:58px;align-items:center;justify-content:center;border:1.5px solid rgba(201,164,92,.5);border-radius:50%;margin-bottom:12px;}
+.fxi h4{color:#fff;font-size:16.5px;margin-bottom:6px;}
+.fxi p{font-size:13.5px;line-height:1.8;max-width:240px;margin:0 auto;}
+.fxq-band{position:relative;margin-bottom:46px;}
+.fxq-band::before{content:"";position:absolute;inset-inline:0;top:50%;height:3px;background:var(--accent);opacity:.9;}
+.fxq{position:relative;display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:center;background:#16304F;border:1px solid rgba(201,164,92,.28);border-radius:22px;padding:26px 28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);}
+.fxq-t h3{color:#fff;font-size:22px;margin-bottom:6px;}
+.fxq-t p{font-size:13.5px;line-height:1.8;}
+.fxq-f{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 12px;align-items:end;}
+.fxq-f .msg{grid-column:1/4;}
+.fxq-f label.fl{color:rgba(255,255,255,.75);font-size:12px;margin:0 0 5px;}
+.fxq-f .fi{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#fff;min-height:44px;font-size:14px;}
+.fxq-f .fi::placeholder{color:rgba(255,255,255,.45);}
+.fxq-f select.fi{color-scheme:dark;}
+.fxq-f select.fi option{color:#0E1E33;background:#fff;}
+.fxq-f textarea.fi{min-height:44px;height:44px;resize:vertical;}
+.fxq-f .fi:focus{border-color:var(--gold);outline:none;}
+.fxq-f #fSend{min-height:44px;width:100%;}
+.fx .fgrid{border-top:1px solid rgba(255,255,255,.1);padding-top:34px;}
+.fsoc{display:flex;gap:8px;margin-top:14px;}
+.fsoc a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(201,164,92,.45);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px;}
+.fsoc a:hover{background:var(--gold);color:var(--navy);}
+.fct div{display:flex;gap:9px;align-items:flex-start;line-height:1.7;}
+.fct i{color:var(--gold);font-size:16px;margin-top:3px;flex:none;}
+.fct a{display:inline;margin:0;}
+@media(max-width:980px){.fxq{grid-template-columns:1fr;}.fxq-f{grid-template-columns:1fr 1fr;}.fxq-f .msg{grid-column:1/-1;}.fxq-band::before{display:none;}}
+@media(max-width:760px){.fx4{grid-template-columns:1fr 1fr;gap:22px 14px;}.fx-map{width:300px;opacity:.35;}}
+@media(max-width:480px){.fxq{padding:20px 16px;}.fxq-f{grid-template-columns:1fr;}.fx4 .fxi p{font-size:12.5px;}}
 </style>
 <script type="application/ld+json">
 {
@@ -669,7 +712,7 @@ html[dir=rtl] .drawer{right:auto;left:0;transform:translateX(-102%);box-shadow:2
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="hero-photo" aria-hidden="true">
-    <div class="ph"><img src="products/p/c279_11.jpg" alt="" width="480" height="480" fetchpriority="high"><img src="products/p/c229_01.jpg" alt="" width="360" height="360"><img src="products/p/bev_07.jpg" alt="" width="360" height="360"></div>
+    <img src="hero-room.jpg" alt="غرفة فندقية فاخرة" width="1600" height="1067" fetchpriority="high">
   </div>
   <div class="wrap">
     <div class="hero-in">
@@ -779,7 +822,7 @@ html[dir=rtl] .drawer{right:auto;left:0;transform:translateX(-102%);box-shadow:2
     </div>
     <div class="agrid reveal">
       <div class="ac a">
-        <img class="apic" src="products/p/c279_12.jpg" alt="" aria-hidden="true" loading="lazy" width="360" height="360">
+        <img class="apic" src="aud-hotel.jpg" alt="" aria-hidden="true" loading="lazy" width="900" height="600">
         <div class="ic"><i class="ti ti-building-skyscraper"></i></div>
         <h3 data-i="a1h">الفنادق والمنتجعات</h3>
         <p data-i="a1p">توريد دوري للأقسام كلها — الغرف، المطبخ، الهاوس كيبينج — بفاتورة واحدة ومسؤول حساب واحد.</p>
@@ -791,7 +834,7 @@ html[dir=rtl] .drawer{right:auto;left:0;transform:translateX(-102%);box-shadow:2
         <a href="#contact" class="btn btn-accent"><span data-i="a1b">تحدث مع فريق المبيعات</span> <i class="ti ti-arrow-left flip"></i></a>
       </div>
       <div class="ac b">
-        <img class="apic" src="products/p/bev_07.jpg" alt="" aria-hidden="true" loading="lazy" width="360" height="360">
+        <img class="apic" src="aud-restaurant.jpg" alt="" aria-hidden="true" loading="lazy" width="900" height="600">
         <div class="ic"><i class="ti ti-coffee"></i></div>
         <h3 data-i="a2h">المطاعم والمقاهي والحلواني</h3>
         <p data-i="a2p">كل مستلزمات التشغيل اليومي: تغليف، أكواب، فويل، أطباق سلفر، شرائط تزيين، وفلاتر قهوة.</p>
@@ -869,50 +912,48 @@ html[dir=rtl] .drawer{right:auto;left:0;transform:translateX(-102%);box-shadow:2
 </section>
 
 <!-- CONTACT -->
-<section class="contact" id="contact">
+<footer class="fx">
+  <svg class="fx-map" viewBox="0 0 520 560" aria-hidden="true"><path class="land" d="M30.5 17.9 L85.3 21.7 L117.8 29.9 L182.8 54.4 L223.4 38.1 L243.7 23.9 L268.1 16.3 L300.6 20.7 L320.9 34.3 L349.4 43.5 L381.9 41.9 L398.9 31.5 L426.6 131.0 L416.8 159.3 L411.1 184.9 L403.4 216.9 L400.2 226.7 L388.0 214.8 L373.8 199.0 L353.4 155.5 L333.1 108.7 L323.0 125.0 L335.2 151.7 L353.4 192.5 L371.7 225.6 L383.1 252.8 L387.6 280.5 L401.4 315.3 L414.4 342.5 L426.2 371.3 L438.8 402.3 L449.7 432.2 L463.1 435.0 L455.0 470.3 L479.4 505.6 L495.6 527.4 L507.8 538.3 L284.4 538.3 L24.4 538.3 L24.4 144.1 L12.2 95.1 L30.5 17.9Z"/><path class="river" d="M277.9 101.1 L268.1 157.7 L264.1 206.6 L260.0 255.5 L284.4 288.2 L312.8 315.3 L337.2 337.1 L345.3 380.6 L345.3 424.1 L341.2 505.6M277.9 101.1 L243.7 23.9M277.9 101.1 L300.6 20.7"/><g class="pin" transform="translate(277.9 101.1)"><circle r="16" class="halo"/><circle r="6"/></g><g class="pin" transform="translate(331.1 104.9)"><circle r="16" class="halo"/><circle r="6"/></g><g class="pin" transform="translate(403.4 216.9)"><circle r="16" class="halo"/><circle r="6"/></g><g class="pin" transform="translate(382.3 252.8)"><circle r="16" class="halo"/><circle r="6"/></g><g class="pin" transform="translate(426.2 371.3)"><circle r="16" class="halo"/><circle r="6"/></g></svg>
   <div class="wrap">
-    <div class="shead reveal">
-      <span class="badge-g"><i class="ti ti-star-filled"></i><span data-i="eb6">تواصل معنا</span><i class="ti ti-star-filled"></i></span>
-      <h2 data-i="ch">اطلب عرض سعر</h2>
-      <p data-i="cp">للكميات الكبيرة والتعاقدات السنوية، تواصل مع فريق المبيعات مباشرة.</p>
+    <h2 class="fx-h" data-i="fxh">لماذا يختارنا كبار الفنادق والمطاعم؟</h2>
+    <div class="fx4">
+      <div class="fxi"><i class="ti ti-truck-delivery"></i><h4 data-i="fx1h">أسطول وفريق خاص بنا</h4><p data-i="fx1p">سياراتنا وفريقنا — نتحكم في المواعيد والطلبيات المستعجلة.</p></div>
+      <div class="fxi"><i class="ti ti-building-factory-2"></i><h4 data-i="fx2h">مصانعنا الخاصة</h4><p data-i="fx2p">نتحكم في الجودة والكميات من المصدر مباشرة.</p></div>
+      <div class="fxi"><i class="ti ti-map-pin"></i><h4 data-i="fx3h">6 فروع في مصر</h4><p data-i="fx3p">القاهرة، السويس، شرم الشيخ، الغردقة ومرسى علم.</p></div>
+      <div class="fxi"><i class="ti ti-clock-hour-4"></i><h4 data-i="fx4h">توريد خلال 72 ساعة</h4><p data-i="fx4p">توريد أسبوعي أو شهري أو تعاقدات سنوية.</p></div>
     </div>
-    <div class="cgrid2 reveal">
-      <div class="cbox">
-        <div class="crow"><div class="ic"><i class="ti ti-phone"></i></div><div><div class="lb" data-i="c1">هاتف / واتساب</div><div class="vl num"><a href="tel:+201227342967">01227342967</a> · <a href="https://wa.me/201227342967" target="_blank" rel="noopener">WhatsApp</a></div></div></div>
-        <div class="crow"><div class="ic"><i class="ti ti-brand-whatsapp"></i></div><div><div class="lb" data-i="c6">فرع السويس — واتساب</div><div class="vl num"><a href="https://wa.me/201229502929" target="_blank" rel="noopener">01229502929</a></div></div></div>
-        <div class="crow"><div class="ic"><i class="ti ti-mail"></i></div><div><div class="lb" data-i="c2">البريد الإلكتروني</div><div class="vl num"><a href="mailto:Elsherifsupply@yahoo.com">Elsherifsupply@yahoo.com</a></div></div></div>
-        <div class="crow"><div class="ic"><i class="ti ti-map-pin"></i></div><div><div class="lb" data-i="c3">المقر والمخازن</div><div class="vl" data-i="c3v">جسر السويس، شارع 13، عمارة 29، الدور الأول — القاهرة</div></div></div>
-        <div class="crow"><div class="ic"><i class="ti ti-building-store"></i></div><div><div class="lb" data-i="c5">فروعنا</div><div class="vl" data-i="c5v">وسط البلد · السويس · شرم الشيخ · الغردقة · مرسى علم</div></div></div>
-        <div class="crow"><div class="ic"><i class="ti ti-clock"></i></div><div><div class="lb" data-i="c4">مواعيد استقبال الطلبات</div><div class="vl" data-i="c4v">السبت – الخميس، 9 صباحًا – 6 مساءً</div></div></div>
-        <div class="cnote" data-i="cnote">للطلبات العاجلة يُفضّل الاتصال المباشر — نرد على الواتساب خلال ساعات العمل.</div>
-      </div>
-      <div class="cbox form">
-        <label class="fl" for="fName" data-i="f1">اسم المنشأة</label>
-        <input class="fi" id="fName" type="text" placeholder="فندق / مطعم / مقهى">
-        <div class="row2">
+  </div>
+  <div class="fxq-band" id="contact">
+    <div class="wrap">
+      <div class="fxq">
+        <div class="fxq-t"><h3 data-i="ch">اطلب عرض سعر خاص</h3><p data-i="cp">للكميات الكبيرة والتعاقدات السنوية، فريق المبيعات يرد عليك.</p></div>
+        <div class="fxq-f">
+          <div><label class="fl" for="fName" data-i="f1">اسم المنشأة</label><input class="fi" id="fName" type="text" placeholder="فندق / مطعم / مقهى"></div>
           <div><label class="fl" for="fPerson" data-i="f2">مسؤول المشتريات</label><input class="fi" id="fPerson" type="text" placeholder="الاسم"></div>
           <div><label class="fl" for="fPhone" data-i="f3">رقم الهاتف</label><input class="fi" id="fPhone" type="tel" placeholder="01xx xxx xxxx"></div>
+          <div><label class="fl" for="fBranch" data-i="fbr">أقرب فرع ليك</label><select class="fi" id="fBranch"><option value="cairo" data-i="o1">القاهرة</option><option value="suez" data-i="o2">السويس</option><option value="sharm" data-i="o3">شرم الشيخ</option><option value="hurghada" data-i="o4">الغردقة</option><option value="marsa" data-i="o5">مرسى علم</option></select></div>
+          <div class="msg"><label class="fl" for="fMsg" data-i="f4">تفاصيل الطلب</label><textarea class="fi" id="fMsg" placeholder="الأصناف والكميات المطلوبة..."></textarea></div>
+          <button class="btn btn-accent" id="fSend" data-i="f5">إرسال الطلب</button>
         </div>
-        <label class="fl" for="fBranch" data-i="fbr">أقرب فرع ليك</label>
-        <select class="fi" id="fBranch"><option value="cairo" data-i="o1">القاهرة</option><option value="suez" data-i="o2">السويس</option><option value="sharm" data-i="o3">شرم الشيخ</option><option value="hurghada" data-i="o4">الغردقة</option><option value="marsa" data-i="o5">مرسى علم</option></select>
-        <label class="fl" for="fMsg" data-i="f4">تفاصيل الطلب</label>
-        <textarea id="fMsg" placeholder="الأصناف والكميات المطلوبة..."></textarea>
-        <button class="btn btn-accent" style="width:100%;margin-top:16px;" id="fSend" data-i="f5">إرسال الطلب</button>
       </div>
     </div>
   </div>
-</section>
-
-<footer>
   <div class="wrap">
     <div class="fgrid">
       <div class="fb">
         <div class="fl2"><img src="el-sherif-crest.webp" alt="" width="52" height="52" style="height:52px;width:auto;display:block;" loading="lazy"><div><span data-i="brandname2">الشريف للتوريدات</span><em>EL SHERIF SUPPLIES</em></div></div>
         <p data-i="fp">توريدات فندقية متخصصة منذ 2004 — من أكياس التغليف ومستلزمات المطبخ إلى أدوات النظافة والتعطير، بجودة تثق بها كبرى الفنادق والمنتجعات.</p>
+        <div class="fsoc"><a href="https://wa.me/201227342967" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ti ti-brand-whatsapp"></i></a><a href="tel:+201227342967" aria-label="Call"><i class="ti ti-phone"></i></a><a href="mailto:Elsherifsupply@yahoo.com" aria-label="Email"><i class="ti ti-mail"></i></a></div>
       </div>
       <div class="fcol"><h4 data-i="fc1">الموقع</h4><a href="#catalog" data-i="navp">الأصناف</a><a href="#cats" data-i="navc">الأقسام</a><a href="#why" data-i="navw">لماذا الشريف</a><a href="#branches" data-i="navb">فروعنا ومصانعنا</a><a href="#portfolio" data-i="navt">سابقة أعمالنا</a></div>
       <div class="fcol"><h4 data-i="fc2">لمن نورّد</h4><a href="#clients" data-i="fc2a">الفنادق والمنتجعات</a><a href="#clients" data-i="fc2b">المطاعم والمقاهي</a><a href="#clients" data-i="fc2c">الحلواني والمخابز</a><a href="#logo" data-i="navl">منتجات بشعار فندقك</a></div>
-      <div class="fcol"><h4 data-i="fc3">تواصل</h4><div class="num"><a href="tel:+201227342967">01227342967</a></div><div class="num"><a href="mailto:Elsherifsupply@yahoo.com">Elsherifsupply@yahoo.com</a></div><div data-i="fc3a">جسر السويس، شارع 13، عمارة 29</div><div data-i="fc3b">فروع: وسط البلد · السويس · شرم الشيخ · الغردقة · مرسى علم</div></div>
+      <div class="fcol fct"><h4 data-i="fc3">تواصل</h4>
+        <div><i class="ti ti-phone"></i><span class="num"><a href="tel:+201227342967">01227342967</a></span></div>
+        <div><i class="ti ti-brand-whatsapp"></i><span><span data-i="c6">فرع السويس — واتساب</span> <a class="num" href="https://wa.me/201229502929" target="_blank" rel="noopener">01229502929</a></span></div>
+        <div><i class="ti ti-mail"></i><span class="num"><a href="mailto:Elsherifsupply@yahoo.com">Elsherifsupply@yahoo.com</a></span></div>
+        <div><i class="ti ti-map-pin"></i><span data-i="c3v">جسر السويس، شارع 13، عمارة 29، الدور الأول — القاهرة</span></div>
+        <div><i class="ti ti-clock"></i><span data-i="c4v">السبت – الخميس، 9 صباحًا – 6 مساءً</span></div>
+      </div>
     </div>
     <div class="fbot">
       <span data-i="fb1">© 2026 الشريف للتوريدات الفندقية. القاهرة، مصر.</span>
@@ -1268,6 +1309,7 @@ const EN={
  ch:"Request a quote",
  eb1:"Categories",
  mycart:"Order"
+,fxh:'Why do leading hotels and restaurants choose us?',fx1h:'Our own fleet and team',fx1p:'Our trucks and our people — we control timing and urgent orders.',fx2h:'Our own factories',fx2p:'We control quality and quantities right at the source.',fx3h:'6 branches across Egypt',fx3p:'Cairo, Suez, Sharm El Sheikh, Hurghada and Marsa Alam.',fx4h:'Delivery within 72 hours',fx4p:'Weekly or monthly supply, or annual contracts.',ch:'Request a custom quote',cp:'For large volumes and annual contracts, our sales team will get back to you.'
 };
 const AR={};
 document.querySelectorAll('[data-i]').forEach(el=>{AR[el.dataset.i]=el.innerHTML;});
@@ -1436,7 +1478,7 @@ const FEAT={
  ghardaqa:[["شيراتون الجونة","Sheraton El Gouna"],["شتايجنبرجر الداو","Steigenberger Al Dau"],["الباتروس أكوا بارك","Pickalbatros Aqua Park"],["إيبروتيل سهل حشيش","Iberotel Sahl Hasheesh"],["صن رايز مملوك","Sunrise Mamlouk"],["البارون سهل حشيش","The Baron"],["تيتانيك أكوا بارك","Titanic Resort"],["سيتادل الجونة","Citadel Azur"],["جاز مكادي","Jaz Makadi"],["سويس إن","Swiss Inn"],["وايت بيتش","White Beach"],["هاواي لو جاردن","Hawaii Resorts"]],
  mersa:[["الباتروس بورت غالب","Albatros Port Ghalib"],["هيلتون مرسى علم","Hilton Marsa Alam"],["رويال توليب","Royal Tulip"],["جاز جميلة","Jaz Jameela"],["المالكية أبو دباب","El Malikia"],["دريم لاجون","Dream Lagoon"],["بريكا باي","Brayka Bay"],["فانتازيا مرسى علم","Fantasia"],["الفيروز بلازا","Al Fayrouz Plaza"],["بلو لاجون","Blue Lagoon"],["يوتوبيا ريزورت","Utopia Resort"],["أورينتال مرسى علم","Oriental"]]};
 function mono(en,ar){if(en){const w=en.replace(/^(The|El|Al)\s+/i,'').split(/\s+/);return (w[0][0]+(w[1]?w[1][0]:'')).toUpperCase();}return ar.trim().charAt(0);}
-function ptile(ar,en){const E=lang==='en';return '<div class="ptile"><span class="mono">'+mono(en,ar)+'</span><div><b>'+(E&&en?en:ar)+'</b>'+(en?'<small>'+(E?ar:en)+'</small>':'')+'</div></div>';}
+function ptile(ar,en,lg){const E=lang==='en';return '<div class="ptile'+(lg?' haslogo':'')+'">'+(lg?'<span class="plogo"><img src="clients/'+lg+'.webp" alt="'+(en||ar)+'" loading="lazy"></span>':'<span class="mono">'+mono(en,ar)+'</span>')+'<div><b>'+(E&&en?en:ar)+'</b>'+(en?'<small>'+(E?ar:en)+'</small>':'')+'</div></div>';}
 function renderPort(){
   const g=$('portGrid'); if(!g) return;
   const E=lang==='en',D=E?EN:AR;
@@ -1447,7 +1489,7 @@ function renderPort(){
     const rest=r.clients.filter(c=>{const n=norm(c);return !fa.some(x=>x.includes(n)||n.includes(x));});
     const sub=r.id==='cairo'?(E?'(Major hotels & hospitals)':'(فنادق ومستشفيات كبرى)'):'(<span class="num">'+r.clients.length+'</span> '+(E?'hotels & resorts)':'فندقًا ومنتجعًا)');
     return '<div class="port-card"><div class="port-card-head"><i class="ti ti-map-pin-filled port-pin"></i><h3>'+names[r.id]+'</h3><span>'+sub+'</span></div>'
-      +'<div class="port-tiles">'+feat.map(x=>ptile(x[0],x[1])).join('')+'</div>'
+      +'<div class="port-tiles">'+feat.map((x,i)=>ptile(x[0],x[1],r.id+'-'+i)).join('')+'</div>'
       +(rest.length?'<div class="port-tiles port-more">'+rest.map(c=>ptile(c,'')).join('')+'</div>':'')+'</div>';
   }).join('');
   const open=$('portfolio').classList.contains('open');
