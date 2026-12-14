@@ -90,6 +90,7 @@ header.top{background:var(--navy);color:#fff;padding:14px 0;position:sticky;top:
 .itable th{text-align:start;color:var(--muted);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line);font-size:12px;}
 .itable td{padding:6px 8px;border-bottom:1px solid #F0F2F6;}
 .rctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.delRow{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--danger);color:var(--danger);background:#fff;border-radius:8px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:40px}.delRow:hover{background:var(--danger-t)}
 .rctrl select{border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;}
 .empty{text-align:center;padding:60px 20px;color:var(--muted);}
 .empty i{font-size:38px;margin-bottom:10px;display:block;}
@@ -343,6 +344,19 @@ function render(){
       openId = openId===id ? null : id;
       document.querySelectorAll('.rowc').forEach(x=>x.classList.toggle('open', x.dataset.id===openId));
     };
+    const dr=el.querySelector('.delRow');
+    if(dr) dr.onclick=async e=>{
+      e.stopPropagation();
+      const id=el.dataset.id, table=tab==='orders'?'orders':'leads';
+      const r=rows.find(x=>String(x.id)===String(id))||{};
+      const name=tab==='orders'?(r.ref+' — '+(r.customer_name||'')):(r.facility||('Lead #'+id));
+      if(!confirm('حذف "'+name+'" نهائياً؟ مش هينفع يرجع تاني.')) return;
+      dr.disabled=true;
+      const{error}=await sb.from(table).delete().eq('id',id);
+      if(error){dr.disabled=false;alert('تعذّر الحذف: '+error.message);return;}
+      rows=rows.filter(x=>String(x.id)!==String(id)); openId=null;
+      loadStats(); render();
+    };
     const sel=el.querySelector('.stSel');
     if(sel) sel.onclick=e=>e.stopPropagation();
     if(sel) sel.onchange=async()=>{
@@ -377,7 +391,7 @@ function orderCard(r){
      +'<div style="font-size:13px;color:var(--muted);margin-bottom:12px;">'
        +(r.email?'البريد: '+esc(r.email)+'<br>':'')+(r.address?'العنوان: '+esc(r.address):'')
      +'</div>'
-     +'<div class="rctrl"><label class="fl" style="margin:0;">الحالة:</label>'+statusSelect(r.status,ORDER_STATUSES)+'</div>'
+     +'<div class="rctrl"><label class="fl" style="margin:0;">الحالة:</label>'+statusSelect(r.status,ORDER_STATUSES)+'<button class="delRow" type="button"><i class="ti ti-trash"></i> حذف</button>'+'</div>'
    +'</div></div>';
 }
 function leadCard(r){
@@ -389,7 +403,7 @@ function leadCard(r){
    +'</div>'
    +'<div class="rdet">'
      +'<div style="font-size:13.5px;margin-bottom:14px;white-space:pre-wrap;">'+esc(r.message||'(بدون تفاصيل إضافية)')+'</div>'
-     +'<div class="rctrl"><label class="fl" style="margin:0;">الحالة:</label>'+statusSelect(r.status,LEAD_STATUSES)+'</div>'
+     +'<div class="rctrl"><label class="fl" style="margin:0;">الحالة:</label>'+statusSelect(r.status,LEAD_STATUSES)+'<button class="delRow" type="button"><i class="ti ti-trash"></i> حذف</button>'+'</div>'
    +'</div></div>';
 }
 function productCard(p){
