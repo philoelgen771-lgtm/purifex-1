@@ -644,6 +644,102 @@ footer{background:#0B1A2E;border-top:4px solid var(--gold);}
 .eyebrow{color:var(--accent);}
 .sec-head h2{color:#0E1E33;}
 .dark .sec-head h2,.why .sec-head h2{color:#fff;}
+/* ═════════ LIGHT THEME (mockup 3) ═════════ */
+.topbar{background:#F1EADD;color:#4A5568;border-bottom:1px solid #E7DFD1;}
+a.tb-i:hover{color:var(--accent);}
+.tb-i i{color:var(--gold-d);}
+nav{background:#fff;box-shadow:0 8px 24px -18px rgba(14,30,51,.35);border-bottom:1px solid var(--line);}
+.logo{color:#0E1E33;}
+.logo .ben{color:var(--gold-d);}
+.logo small{color:var(--muted);}
+.logo img{filter:none;}
+.hsearch i{color:#8A94A3;}
+.hsearch input{background:#F7F3EC;border:1px solid var(--line);color:var(--ink);}
+.hsearch input::placeholder{color:#8A94A3;}
+.hsearch input:focus{background:#fff;border-color:var(--gold);}
+.lang,.acct,.myord,.burger{background:#fff;border:1px solid var(--line);color:var(--ink);}
+.lang:hover,.acct:hover{border-color:var(--gold);color:var(--accent);background:#fff;}
+.user{background:#F7F3EC;border-color:var(--line);color:var(--ink);}
+.nav-row2{border-top:1px solid var(--line);}
+.nlinks a{color:#33425A;}
+.nlinks a:hover{color:var(--accent);}
+.wapill{color:#1D6B3C;background:#ECF8F0;border-color:#B9E5C8;}
+.mm{background:#fff;border-bottom:1px solid var(--line);}
+.mm a{color:var(--ink);border-color:var(--line);}
+/* hero */
+.hero{background:linear-gradient(180deg,#FBF8F2,#F3ECE0);color:var(--ink);}
+.hero-photo{position:absolute;top:0;bottom:0;left:0;width:50%;z-index:-1;overflow:hidden;}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;display:block;}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 70%,#F7F2E9);}
+html[dir=ltr] .hero-photo{left:auto;right:0;}
+html[dir=ltr] .hero-photo::after{background:linear-gradient(270deg,transparent 70%,#F7F2E9);}
+.hero .wrap{padding-top:64px;padding-bottom:0;}
+.hero-grid{grid-template-columns:1fr 1fr;min-height:470px;}
+.kicker{background:#fff;border:1px solid var(--line);color:#3C4A5E;}
+.hero h1{color:#0E1E33;}
+.hero h1 em{color:var(--accent);}
+.hero p.lead{color:#4F5D70;}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:#0E1E33;}
+.btn-ghost:hover{background:#fff;color:var(--accent);border-color:var(--gold);}
+.btn-rose{box-shadow:0 14px 26px -14px rgba(122,18,48,.7);}
+.hstats{position:relative;top:34px;margin-top:0;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 50px -34px rgba(14,30,51,.55);gap:0;padding:6px 0;}
+.hstats>div{background:none;border:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;justify-content:center;padding:14px 10px;}
+.hstats>div+div{border-inline-start:1px solid var(--line);}
+.hstats i{color:var(--gold-d);font-size:21px;}
+.hstats b{color:#0E1E33;font-size:19px;}
+.hstats span{color:#4A5568;}
+.catalog{padding-top:96px;}
+@media(max-width:980px){.hero-photo{position:relative;width:auto;height:300px;left:auto;z-index:0;}.hero-photo::after{background:linear-gradient(180deg,transparent 70%,#F7F2E9);}.hero{display:flex;flex-direction:column-reverse;}.hero .wrap{padding-top:30px;}.hero-grid{min-height:0;}.hstats{top:24px;grid-template-columns:repeat(3,1fr);}.hstats>div:nth-child(4){border-inline-start:none;}}
+@media(max-width:620px){.hero-photo{height:240px;}.hstats{grid-template-columns:1fr 1fr;}.hstats>div:nth-child(odd){border-inline-start:none;}.hstats>div:last-child{grid-column:1/-1;border-top:1px solid var(--line);}.hstats>div{padding:11px 6px;}}
+/* why: light */
+.why{background:#fff;color:var(--ink);}
+.why::before,.why::after{display:none;}
+.why .sec-head h2{color:#0E1E33;}
+.why .sec-head p{color:var(--muted);}
+.why .eyebrow{color:var(--accent);}
+.why .wgrid{max-width:none;grid-template-columns:repeat(3,1fr);}
+.wc{background:var(--cream);border:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none;}
+.wc:hover{border-color:var(--gold);background:#fff;}
+.wc h3{color:#0E1E33;}
+.wc p{color:#4F5D70;}
+.wc .n{color:rgba(176,141,87,.22);}
+.wc .ic{border-color:rgba(176,141,87,.6);color:var(--gold-d);}
+/* portfolio */
+.port{background:linear-gradient(180deg,#FBF8F2,#F4EDE1);}
+.port::before,.port::after{display:none;}
+.port .wrap{max-width:1340px;position:relative;z-index:1;}
+.port .port-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.port-head{max-width:900px;}
+.port-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid rgba(176,141,87,.55);color:#5B4520;font-weight:700;font-size:13.5px;padding:7px 18px;border-radius:99px;margin-bottom:16px;}
+.port-badge i{color:var(--gold);}
+.port-head h2{font-family:'Cairo',sans-serif;font-weight:900;color:#0E1E33;font-size:42px;margin-bottom:8px;}
+.port-head p{color:#33425A;font-size:16px;font-weight:600;}
+.port-head p::after{content:"";display:block;width:140px;height:10px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent) center/100% 1px no-repeat;}
+.port-grid{gap:16px;}
+.port-card{background:rgba(255,255,255,.92);border:1px solid rgba(176,141,87,.45);border-radius:18px;padding:16px 10px 12px;text-align:center;box-shadow:0 20px 44px -34px rgba(14,30,51,.5);}
+.port-pin{color:var(--gold);font-size:30px;line-height:1;margin-bottom:6px;}
+.port-card h3{font-family:'Cairo',sans-serif;font-size:19px;font-weight:800;color:#5A1024;line-height:1.35;}
+.port-cnt{font-size:13px;color:#4A5568;margin:2px 0 14px;}
+.port-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.pt{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #EFE8DB;border-radius:10px;padding:7px 7px;text-align:start;min-height:50px;}
+.pt-m{flex-shrink:0;width:25px;height:25px;border-radius:50%;border:1px solid rgba(176,141,87,.6);color:var(--gold-d);font-family:'Cairo',sans-serif;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:.02em;direction:ltr;}
+.pt-t{display:flex;flex-direction:column;min-width:0;}
+.pt-t b{font-size:12px;color:#0E1E33;line-height:1.35;font-weight:700;}
+.pt-t small{font-size:8.5px;color:#6B7687;letter-spacing:.03em;text-transform:uppercase;line-height:1.3;}
+.port-more{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);}
+.port-more span{font-size:12px;background:#F7F3EC;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:#33425A;}
+.port-foot{margin-top:28px;}
+.port-foot p{font-family:'Cairo',sans-serif;font-weight:700;font-size:16px;color:#0E1E33;display:inline-block;background:#fff;border:1px solid rgba(176,141,87,.55);border-radius:99px;padding:9px 26px;}
+.port-all{display:block;margin:14px auto 0;background:none;border:none;font-family:inherit;font-weight:700;font-size:14.5px;color:var(--accent);cursor:pointer;}
+.port-all i{vertical-align:middle;}
+html[dir=ltr] .port-all i{transform:scaleX(-1);display:inline-block;}
+.port .egmap{left:auto;right:max(-40px,calc(50% - 720px));top:40px;transform:none;width:min(38vw,520px);opacity:.55;z-index:0;}
+html[dir=ltr] .port .egmap{right:auto;left:max(-40px,calc(50% - 720px));}
+.port .egmap .land{fill:rgba(176,141,87,.06);stroke:rgba(150,120,70,.55);}
+.port .egmap .river{stroke:rgba(110,150,200,.45);}
+.port .egmap text{fill:#7A6440;font-size:16px;}
+@media(max-width:1100px){.port .port-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:620px){.port .port-grid{grid-template-columns:1fr;}.port-head h2{font-size:32px;}.port .egmap{width:90vw;opacity:.25;}}
 </style>
 <script type="application/ld+json">
 {
@@ -700,7 +796,7 @@ footer{background:#0B1A2E;border-top:4px solid var(--gold);}
 <nav>
   <div class="nav-in">
     <a class="logo" href="#top" aria-label="El Sherif Supplies">
-      <img src="el-sherif-crest-light.webp" alt="El Sherif Supplies" width="57" height="68">
+      <img src="el-sherif-logo-nav.webp" alt="El Sherif Supplies" width="57" height="68">
       <div><span data-i="brandname" style="display:block;">الشريف للتوريدات</span>
       <em class="ben">EL SHERIF SUPPLIES</em>
       <small data-i="brandsub">توريدات فندقية · منذ 2004</small></div>
@@ -742,7 +838,7 @@ footer{background:#0B1A2E;border-top:4px solid var(--gold);}
 
 <!-- HERO -->
 <section class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-photo" aria-hidden="true"><img src="hero-life.jpg" alt="" width="1500" height="1200" fetchpriority="high"></div>
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-in">
@@ -754,11 +850,7 @@ footer{background:#0B1A2E;border-top:4px solid var(--gold);}
           <a href="#contact" class="btn btn-ghost" data-i="cta2">اطلب عرض سعر مخصص</a>
         </div>
       </div>
-      <div class="hero-pics" aria-hidden="true">
-        <img class="a" src="products/p/c279_11.jpg" alt="" width="360" height="360">
-        <img class="b" src="products/p/bags_11.jpg" alt="" width="360" height="360">
-        <img class="c" src="products/p/c279_10.jpg" alt="" width="360" height="360">
-      </div>
+
     </div>
     <div class="hstats">
       <div><i class="ti ti-award"></i><b class="num">+21</b><span data-i="hs1">عامًا من الخبرة</span></div>
@@ -834,7 +926,6 @@ footer{background:#0B1A2E;border-top:4px solid var(--gold);}
 
 <!-- WHY EL SHERIF -->
 <section class="why dark" id="why">
-  <svg class="egmap" viewBox="0 0 520 560" aria-hidden="true"><path class="land" d="M30.5 17.9 L85.3 21.7 L117.8 29.9 L182.8 54.4 L223.4 38.1 L243.7 23.9 L268.1 16.3 L300.6 20.7 L320.9 34.3 L349.4 43.5 L381.9 41.9 L398.9 31.5 L426.6 131.0 L416.8 159.3 L411.1 184.9 L403.4 216.9 L400.2 226.7 L388.0 214.8 L373.8 199.0 L353.4 155.5 L333.1 108.7 L323.0 125.0 L335.2 151.7 L353.4 192.5 L371.7 225.6 L383.1 252.8 L387.6 280.5 L401.4 315.3 L414.4 342.5 L426.2 371.3 L438.8 402.3 L449.7 432.2 L463.1 435.0 L455.0 470.3 L479.4 505.6 L495.6 527.4 L507.8 538.3 L284.4 538.3 L24.4 538.3 L24.4 144.1 L12.2 95.1 L30.5 17.9Z"/><path class="river" d="M277.9 101.1 L268.1 157.7 L264.1 206.6 L260.0 255.5 L284.4 288.2 L312.8 315.3 L337.2 337.1 L345.3 380.6 L345.3 424.1 L341.2 505.6M277.9 101.1 L243.7 23.9M277.9 101.1 L300.6 20.7"/><g class="pin" transform="translate(277.9 101.1)"><circle r="16" class="halo"/><circle r="6"/><text x="-14" y="5" text-anchor="end">القاهرة</text></g><g class="pin" transform="translate(331.1 104.9)"><circle r="16" class="halo"/><circle r="6"/><text x="14" y="5" text-anchor="start">السويس</text></g><g class="pin" transform="translate(403.4 216.9)"><circle r="16" class="halo"/><circle r="6"/><text x="14" y="5" text-anchor="start">شرم الشيخ</text></g><g class="pin" transform="translate(382.3 252.8)"><circle r="16" class="halo"/><circle r="6"/><text x="-14" y="5" text-anchor="end">الغردقة</text></g><g class="pin" transform="translate(426.2 371.3)"><circle r="16" class="halo"/><circle r="6"/><text x="-14" y="5" text-anchor="end">مرسى علم</text></g></svg>
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow" data-i="eb_why">لماذا الشريف</span>
@@ -949,14 +1040,15 @@ footer{background:#0B1A2E;border-top:4px solid var(--gold);}
 
 <!-- PORTFOLIO / TRACK RECORD -->
 <section class="port reveal" id="portfolio">
+  <svg class="egmap" viewBox="0 0 520 560" aria-hidden="true"><path class="land" d="M30.5 17.9 L85.3 21.7 L117.8 29.9 L182.8 54.4 L223.4 38.1 L243.7 23.9 L268.1 16.3 L300.6 20.7 L320.9 34.3 L349.4 43.5 L381.9 41.9 L398.9 31.5 L426.6 131.0 L416.8 159.3 L411.1 184.9 L403.4 216.9 L400.2 226.7 L388.0 214.8 L373.8 199.0 L353.4 155.5 L333.1 108.7 L323.0 125.0 L335.2 151.7 L353.4 192.5 L371.7 225.6 L383.1 252.8 L387.6 280.5 L401.4 315.3 L414.4 342.5 L426.2 371.3 L438.8 402.3 L449.7 432.2 L463.1 435.0 L455.0 470.3 L479.4 505.6 L495.6 527.4 L507.8 538.3 L284.4 538.3 L24.4 538.3 L24.4 144.1 L12.2 95.1 L30.5 17.9Z"/><path class="river" d="M277.9 101.1 L268.1 157.7 L264.1 206.6 L260.0 255.5 L284.4 288.2 L312.8 315.3 L337.2 337.1 L345.3 380.6 L345.3 424.1 L341.2 505.6M277.9 101.1 L243.7 23.9M277.9 101.1 L300.6 20.7"/><g class="pin" transform="translate(277.9 101.1)"><circle r="16" class="halo"/><circle r="6"/><text x="-14" y="5" text-anchor="end">القاهرة</text></g><g class="pin" transform="translate(331.1 104.9)"><circle r="16" class="halo"/><circle r="6"/><text x="14" y="5" text-anchor="start">السويس</text></g><g class="pin" transform="translate(403.4 216.9)"><circle r="16" class="halo"/><circle r="6"/><text x="14" y="5" text-anchor="start">شرم الشيخ</text></g><g class="pin" transform="translate(382.3 252.8)"><circle r="16" class="halo"/><circle r="6"/><text x="-14" y="5" text-anchor="end">الغردقة</text></g><g class="pin" transform="translate(426.2 371.3)"><circle r="16" class="halo"/><circle r="6"/><text x="-14" y="5" text-anchor="end">مرسى علم</text></g></svg>
   <div class="wrap">
     <div class="port-head">
-      <div class="port-eyebrow" data-i="peb">سابقة أعمالنا</div>
-      <h2 data-i="ph2">سابقة أعمال الشركة</h2>
+      <div class="port-badge"><i class="ti ti-star-filled"></i><span data-i="pbadge">شريك التوريد المعتمد لكبرى المنشآت الفندقية والسياحية في مصر</span></div>
+      <h2 data-i="ph2">سابقة أعمالنا</h2>
       <p data-i="pp">على مدار أكثر من 21 عامًا، وثقت بنا فنادق ومنتجعات ومستشفيات ومطاعم في القاهرة، شرم الشيخ، الغردقة ومرسى علم.</p>
     </div>
     <div class="port-grid" id="portGrid"></div>
-    <div class="port-foot"><p data-i="pf">وغيرها من كبرى المنشآت الفندقية والسياحية والطبية داخل جمهورية مصر العربية</p></div>
+    <div class="port-foot"><p data-i="pf">وغيرها من كبرى المنشآت الفندقية والسياحية والطبية داخل جمهورية مصر العربية</p><button class="port-all" id="portAll" type="button"><span data-i="pall">تصفّح قائمة العملاء بالكامل</span> <i class="ti ti-arrow-left"></i></button></div>
   </div>
 </section>
 
@@ -1323,7 +1415,7 @@ const EN={
  peb:'Our track record',ph2:'A track record built over two decades',
  pp:'For more than 21 years, hotels, resorts, hospitals and restaurants across Cairo, Sharm El Sheikh, Hurghada and Marsa Alam have trusted us.',
  pf:'Among many other leading hospitality, tourism and medical establishments across Egypt',
- pcairo:'Cairo & Sokhna',psharm:'Sharm El Sheikh',pghar:'Hurghada',pmersa:'Marsa Alam',
+ pcairo:'Cairo & Sokhna',pbadge:'Trusted supply partner to Egypt’s leading hotels and resorts',pall:'Browse the full client list',psharm:'Sharm El Sheikh',pghar:'Hurghada',pmersa:'Marsa Alam',
  eb6:'Contact',ch:'Request a custom quote',cp:'For large volumes and annual contracts, speak to the sales team directly.',
  c1:'Phone / WhatsApp',c2:'Email',c3:'Head office & stores',c3v:'Gesr El Suez, 13th Street, Building 29, First Floor — Cairo',
  c5:'Our branches',c5v:'Downtown · Suez · Sharm El Sheikh · Hurghada · Marsa Alam',
@@ -1507,16 +1599,30 @@ const PORT=[
    "جاز جميلة","هابي لايف","رويال تيوليب","هيلتون مرسى علم","ستيلا دي ماري","شوني باي","لبنى الشجرة",
    "لبنى باي","سي بيتش","فانتازيا","منجم الذهب","يوتوبيا"]}
 ];
+const PORT2={
+ cairo:{sub:'فنادق ومستشفيات كبرى',suben:'Major hotels & hospitals',title:'القاهرة والعين السخنة',titleen:'Cairo & Ain Sokhna',c:[['شيراتون القاهرة','Sheraton Cairo'],['فنادق هيلتون','Hilton Hotels'],['مستشفى العجوزة','Agouza Hospital'],['مستشفى الشرطة','Police Hospital'],['بورتو السخنة','Porto Sokhna'],['مستشفيات جامعة عين شمس','Ain Shams University Hospitals'],['بلمار السخنة','Bel Air Sokhna'],['ستيلا دي ماري','Stella Di Mare'],['مستشفى الشروق','El Shorouk Hospital'],['مطاعم عامر جروب','Amer Group']]},
+ sharm:{title:'شرم الشيخ وطابا',titleen:'Sharm El Sheikh & Taba',c:[['الباتروس بالاس','Albatros Palace'],['سافوي شرم','Savoy Sharm'],['كونكورد السلام','Concorde El Salam'],['صن رايز أريبيان','Sunrise Arabian'],['جولي فيل الجولف','Jolie Ville Golf'],['كورال سي سبلاش','Coral Sea Splash'],['أكوا بارك شرم','Aqua Park Sharm'],['كليوباترا ريزورت','Cleopatra Luxury'],['دريمز بيتش','Dreams Beach'],['القرية النوبية','Nubian Village'],['سوليمار دهب','Solymar Dahab'],['لاجون فيستا','Lagoon Vista']]},
+ ghardaqa:{title:'الغردقة والجونة وسهل حشيش',titleen:'Hurghada, El Gouna & Sahl Hasheesh',c:[['شيراتون الجونة','Sheraton El Gouna'],['شتايجنبرجر الداو','Steigenberger Al Dau'],['الباتروس أكوا بارك','Pickalbatros Aqua Park'],['إيبروتيل سهل حشيش','Iberotel Sahl Hasheesh'],['صن رايز مملوك','Sunrise Mamlouk'],['البارون سهل حشيش','The Baron'],['تيتانيك أكوا بارك','Titanic Resort'],['سيتادل الجونة','Citadel Azur'],['جاز مكادي','Jaz Makadi'],['سويس إن','Swiss Inn'],['وايت بيتش','White Beach'],['هاواي لو جاردن','Hawaii Resorts']]},
+ mersa:{title:'مرسى علم وبورت غالب',titleen:'Marsa Alam & Port Ghalib',c:[['الباتروس بورت غالب','Albatros Port Ghalib'],['هيلتون مرسى علم','Hilton Marsa Alam'],['رويال توليب','Royal Tulip'],['جاز جميلة','Jaz Jameela'],['المالكية أبو دباب','El Malikia'],['دريم لاجون','Dream Lagoon'],['بريكا باي','Brayka Bay'],['فانتازيا مرسى علم','Fantasia'],['الفيروز بلازا','Al Fayrouz Plaza'],['بلو لاجون','Blue Lagoon'],['يوتوبيا ريزورت','Utopia Resort'],['أورينتال مرسى علم','Oriental']]}
+};
+let portAll=false;
 function renderPort(){
   const g=$('portGrid'); if(!g) return;
-  const D=lang==='en'?EN:AR;
-  const names={cairo:D.pcairo,sharm:D.psharm,ghardaqa:D.pghar,mersa:D.pmersa};
+  const en=lang==='en';
   g.innerHTML=PORT.map(r=>{
-    return '<div class="port-card"><div class="port-card-head"><div class="port-ic"><i class="ti '+r.ic+'"></i></div>'
-      +'<div><h3>'+names[r.id]+'</h3><span class="num">'+r.clients.length+' '+(lang==='en'?'clients':'عميل')+'</span></div></div>'
-      +'<ul class="port-list">'+r.clients.map(c=>'<li>'+c+'</li>').join('')+'</ul></div>';
+    const d=PORT2[r.id]; const shown=new Set(d.c.map(x=>x[0]));
+    const rest=r.clients.filter(n=>!shown.has(n));
+    const cnt=d.sub?(en?d.suben:d.sub):('<span class="num">'+r.clients.length+'</span> '+(en?'hotels & resorts':'فندقًا ومنتجعًا'));
+    return '<div class="port-card"><div class="port-pin"><i class="ti ti-map-pin-filled"></i></div>'
+      +'<h3>'+(en?d.titleen:d.title)+'</h3><div class="port-cnt">('+cnt+')</div>'
+      +'<div class="port-tiles">'+d.c.map(x=>{const ini=x[1].replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+         return '<div class="pt"><span class="pt-m">'+ini+'</span><span class="pt-t"><b>'+(en?x[1]:x[0])+'</b><small>'+(en?x[0]:x[1])+'</small></span></div>';}).join('')+'</div>'
+      +(portAll&&rest.length?'<div class="port-more">'+rest.map(n=>'<span>'+n+'</span>').join('')+'</div>':'')
+      +'</div>';
   }).join('');
+  const b=$('portAll'); if(b){b.style.display=portAll?'none':'';}
 }
+document.addEventListener('click',e=>{if(e.target.closest('#portAll')){portAll=true;renderPort();}});
 
 /* ══════ CATEGORIES ══════ */
 const CTILE={bags:'bags_09',kitchen:'k100_04',beverage:'bev_12',decor:'bev200_10',candles:'c229_01',cleaning:'c229_14'};
