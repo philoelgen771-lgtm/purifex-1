@@ -439,7 +439,7 @@ footer{background:var(--deep);color:rgba(255,255,255,.6);padding:52px 0 24px;}
 .bc2 .bt{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
 .bc2 .ic{width:48px;height:48px;border-radius:14px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
 .bc2.hq .ic{background:var(--accent)}.bc2 .flag{font-size:11px;font-weight:700;background:var(--accent);color:#fff;padding:3px 10px;border-radius:99px}
-.bc2 h4{font-size:21px;margin:0}.bc2 small{color:var(--muted);font-size:13.5px}
+.bc2 h4{font-size:21px;margin:0}.bph{font-weight:700;color:#1E7A46;text-decoration:none;font-size:14px;margin-top:4px}.bc2 small{color:var(--muted);font-size:13.5px}
 .bgo{margin-top:14px;align-self:flex-start;background:none;border:1.5px solid var(--line);border-radius:10px;padding:9px 14px;font:inherit;font-size:13.5px;font-weight:700;color:var(--accent-d);cursor:pointer;display:inline-flex;gap:6px;align-items:center;min-height:44px}
 .bgo:hover{border-color:var(--accent)}
 @media(max-width:900px){.bgrid2{grid-template-columns:1fr 1fr}}@media(max-width:520px){.bgrid2{grid-template-columns:1fr 1fr;gap:10px}.bc2{padding:16px}.bc2 h4{font-size:18px}.bgo{font-size:12.5px;padding:8px 10px}}
@@ -672,7 +672,7 @@ html,body{overflow-x:clip}
     <div class="bgrid2">
       <div class="bc2 hq"><div class="bt"><div class="ic"><i class="ti ti-building-skyscraper"></i></div><span class="flag" data-i="b_hq">المقر الرئيسي</span></div><h4 data-i="b1">القاهرة</h4><small data-i="b1s">جسر السويس</small><button class="bgo" data-br="cairo"><span data-i="b_go">اطلب من الفرع</span> <i class="ti ti-arrow-left"></i></button></div>
       <div class="bc2"><div class="bt"><div class="ic"><i class="ti ti-building-store"></i></div></div><h4 data-i="b2">القاهرة</h4><small data-i="b2s">فرع وسط البلد</small><button class="bgo" data-br="cairo"><span data-i="b_go">اطلب من الفرع</span> <i class="ti ti-arrow-left"></i></button></div>
-      <div class="bc2"><div class="bt"><div class="ic"><i class="ti ti-ship"></i></div></div><h4 data-i="b6">السويس</h4><small data-i="b_br4">فرع جديد · قطاعي وجملة · كاش</small><button class="bgo" data-br="suez"><span data-i="b_go">اطلب من الفرع</span> <i class="ti ti-arrow-left"></i></button></div>
+      <div class="bc2"><div class="bt"><div class="ic"><i class="ti ti-ship"></i></div></div><h4 data-i="b6">السويس</h4><small data-i="b_br4">فرع جديد · قطاعي وجملة · كاش</small><a class="bph num" href="https://wa.me/201229502929">01229502929</a><button class="bgo" data-br="suez"><span data-i="b_go">اطلب من الفرع</span> <i class="ti ti-arrow-left"></i></button></div>
       <div class="bc2"><div class="bt"><div class="ic"><i class="ti ti-anchor"></i></div></div><h4 data-i="b3">شرم الشيخ</h4><small data-i="b_br1">فرع جنوب سيناء</small><button class="bgo" data-br="sharm"><span data-i="b_go">اطلب من الفرع</span> <i class="ti ti-arrow-left"></i></button></div>
       <div class="bc2"><div class="bt"><div class="ic"><i class="ti ti-sun"></i></div></div><h4 data-i="b4">الغردقة</h4><small data-i="b_br2">فرع البحر الأحمر</small><button class="bgo" data-br="hurghada"><span data-i="b_go">اطلب من الفرع</span> <i class="ti ti-arrow-left"></i></button></div>
       <div class="bc2"><div class="bt"><div class="ic"><i class="ti ti-umbrella"></i></div></div><h4 data-i="b5">مرسى علم</h4><small data-i="b_br3">فرع البحر الأحمر</small><button class="bgo" data-br="marsa"><span data-i="b_go">اطلب من الفرع</span> <i class="ti ti-arrow-left"></i></button></div>
@@ -1401,7 +1401,7 @@ $('coBtn').onclick=()=>{account?deliveryModal():signupModal();};
 function mini(){return '<div class="mini"><i class="ti ti-clipboard-list"></i><span><span class="num">'+count()+'</span> '+(lang==='en'?'items in your request':'صنف في طلبك')+'</span></div>';}
 const BRANCHES=[
  {id:'cairo',ar:'القاهرة',en:'Cairo',wa:'201227342967'},
- {id:'suez',ar:'السويس',en:'Suez',wa:'201227342967',cash:true},
+ {id:'suez',ar:'السويس',en:'Suez',wa:'201229502929',cash:true},
  {id:'sharm',ar:'شرم الشيخ',en:'Sharm El Sheikh',wa:'201227342967'},
  {id:'hurghada',ar:'الغردقة',en:'Hurghada',wa:'201227342967'},
  {id:'marsa',ar:'مرسى علم',en:'Marsa Alam',wa:'201227342967'}];
