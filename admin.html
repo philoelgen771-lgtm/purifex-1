@@ -139,6 +139,15 @@ header.top{border-bottom:3px solid var(--gold);box-shadow:0 10px 24px -18px rgba
 .refreshBtn:hover,.iconBtn:hover{border-color:var(--gold);}
 .itable td{border-bottom-color:#EFE8DB;}
 .pModal{border-top:4px solid var(--gold);}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px;}
+.vbox{background:#fff;border:1px solid #E7DDCB;border-radius:16px;padding:16px 18px;}
+.vbox h4{font-size:14px;margin:0 0 10px;}
+.vbig{font-size:28px;font-weight:800;}
+.vsub{font-size:12.5px;color:#6b7280;}
+.vrow{display:grid;grid-template-columns:120px 1fr auto;gap:10px;align-items:center;font-size:13px;padding:5px 0;}
+.vbar{height:10px;border-radius:6px;background:#F3ECDF;overflow:hidden;}
+.vbar i{display:block;height:100%;background:var(--gold);border-radius:6px;}
+@media(max-width:700px){.vgrid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -177,6 +186,7 @@ header.top{border-bottom:3px solid var(--gold);box-shadow:0 10px 24px -18px rgba
       <button class="tab on" id="tabOrders" data-t="orders">طلبات التوريد</button>
       <button class="tab" id="tabLeads" data-t="leads">طلبات عروض الأسعار</button>
       <button class="tab" id="tabProducts" data-t="products">المنتجات</button>
+      <button class="tab" id="tabVisits" data-t="visits">زوار الموقع</button>
     </div>
 
     <div class="toolbar">
@@ -266,6 +276,7 @@ async function checkSession(){
   if(data.session) showDash();
 }
 function showDash(){
+  try{localStorage.setItem('sh_staff','1');}catch(e){} /* do not count staff as visitors */
   $('loginWrap').style.display='none';
   $('dash').classList.add('on');
   loadAll();
@@ -277,8 +288,10 @@ function switchTab(t){
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
   $('tab'+t[0].toUpperCase()+t.slice(1)).classList.add('on');
   $('addProductBtn').style.display = t==='products' ? 'flex' : 'none';
-  $('statusFilter').style.display = t==='products' ? 'none' : '';
-  $('branchFilter').style.display = t==='products' ? 'none' : '';
+  const noFilter = t==='products'||t==='visits';
+  $('statusFilter').style.display = noFilter ? 'none' : '';
+  $('branchFilter').style.display = noFilter ? 'none' : '';
+  $('searchBox').style.display = t==='visits' ? 'none' : '';
   buildStatusFilter();
   openId=null;
   load();
@@ -286,10 +299,11 @@ function switchTab(t){
 $('tabOrders').onclick=()=>switchTab('orders');
 $('tabLeads').onclick=()=>switchTab('leads');
 $('tabProducts').onclick=()=>switchTab('products');
+$('tabVisits').onclick=()=>switchTab('visits');
 $('refreshBtn').onclick=loadAll;
 $('searchBox').oninput=render;
 function buildStatusFilter(){
-  if(tab==='products'){$('statusFilter').innerHTML='';return;}
+  if(tab==='products'||tab==='visits'){$('statusFilter').innerHTML='';return;}
   const list=tab==='orders'?ORDER_STATUSES:LEAD_STATUSES;
   $('statusFilter').innerHTML='<option value="">كل الحالات</option>'+list.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('');
 }
@@ -301,7 +315,30 @@ buildStatusFilter();
 /* ── DATA ── */
 async function loadAll(){await Promise.all([load(),loadStats()]);}
 
+/* ── VISITS ── */
+async function loadVisits(){
+  $('listWrap').innerHTML='<div class="loading">جارٍ التحميل...</div>';
+  const{data,error}=await sb.rpc('visit_stats',{p_days:30});
+  if(tab!=='visits') return;
+  if(error){$('listWrap').innerHTML='<div class="empty"><i class="ti ti-alert-triangle"></i>تعذّر تحميل البيانات: '+esc(error.message)+'</div>';return;}
+  const by={};data.days.forEach(d=>by[d.d]=d);
+  const base=new Date(data.today+'T00:00:00Z'),days=[];
+  for(let i=0;i<30;i++){const k=new Date(base-i*864e5).toISOString().slice(0,10);days.push(by[k]||{d:k,visits:0,visitors:0});}
+  const sum=(n,f)=>days.slice(0,n).reduce((s,d)=>s+d[f],0);
+  let reg=null;try{reg=new Intl.DisplayNames(['ar'],{type:'region'});}catch(e){}
+  const cname=k=>{if(!/^[A-Z]{2}$/.test(k)||k==='XX')return'غير معروف';try{return reg?reg.of(k):k;}catch(e){return k;}};
+  const dev={mobile:'موبايل',tablet:'تابلت',desktop:'كمبيوتر'};
+  const box=(t,v,u)=>'<div class="vbox"><h4>'+t+'</h4><div class="vbig num">'+v+'</div><div class="vsub">زيارة · '+u+' زائر</div></div>';
+  const bars=(t,rs)=>{const m=Math.max(1,...rs.map(r=>r[1]));return'<div class="vbox"><h4>'+t+'</h4>'+(rs.length?rs.map(r=>'<div class="vrow"><span>'+esc(r[0])+'</span><span class="vbar"><i style="width:'+(r[1]/m*100)+'%"></i></span><b class="num">'+r[1]+'</b></div>').join(''):'<div class="vsub">لا توجد زيارات بعد.</div>')+'</div>';};
+  const dl=k=>new Date(k+'T12:00:00Z').toLocaleDateString('ar-EG',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+  $('listWrap').innerHTML='<div class="vgrid">'+box('اليوم',days[0].visits,days[0].visitors)+box('آخر 7 أيام',sum(7,'visits'),sum(7,'visitors'))+box('آخر 30 يوم',sum(30,'visits'),sum(30,'visitors'))+'</div>'
+    +'<div class="vgrid">'+bars('الدول',data.countries.map(x=>[cname(x.k),x.n]))+bars('الأجهزة',data.devices.map(x=>[dev[x.k]||'غير معروف',x.n]))+bars('جاءوا من',data.sources.map(x=>[x.k||'مباشر',x.n]))+'</div>'
+    +bars('الزيارات كل يوم',days.slice(0,14).map(d=>[dl(d.d),d.visits]))
+    +'<p class="vsub" style="margin-top:12px;">الزائر يُحسب مرة واحدة في اليوم لكل جهاز. لا نسجّل أسماء أو عناوين IP، ولا نحسب أجهزة فريق العمل التي سجّلت الدخول هنا.</p>';
+}
+
 async function load(){
+  if(tab==='visits') return loadVisits();
   $('listWrap').innerHTML='<div class="loading">جارٍ التحميل...</div>';
   const table = tab==='orders'?'orders':tab==='leads'?'leads':'products';
   const orderCol = tab==='products' ? 'sort_order' : 'created_at';
@@ -334,6 +371,7 @@ async function loadStats(){
 
 /* ── RENDER ── */
 function render(){
+  if(tab==='visits') return;
   const q=$('searchBox').value.trim().toLowerCase();
   const st=$('statusFilter').value;
   let list=rows.filter(r=>{

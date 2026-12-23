@@ -1840,7 +1840,24 @@ let ro;function initReveal(){if(!ro)ro=new IntersectionObserver(en=>en.forEach(x
   }
   renderPort();
   loadProducts();
+  logVisit();
 })();
+/* Anonymous visit counter: no IP, name or visitor id is sent. Staff browsers (admin login) are skipped. */
+function logVisit(){
+  try{
+    if(!/(^|\.)elsherifsupplies\.com$/.test(location.hostname)||navigator.webdriver) return;
+    if(localStorage.getItem('sh_staff')||sessionStorage.getItem('sh_seen')) return;
+    sessionStorage.setItem('sh_seen','1');
+    const day=new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'});
+    const first=localStorage.getItem('sh_day')!==day;
+    localStorage.setItem('sh_day',day);
+    let src='';try{src=new URL(document.referrer).hostname.replace(/^www\./,'');}catch(e){}
+    if(src==='elsherifsupplies.com') src='';
+    fetch(SUPABASE_URL+'/rest/v1/rpc/log_visit',{method:'POST',keepalive:true,
+      headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({p_first:first,p_source:src,p_lang:lang})}).catch(()=>{});
+  }catch(e){}
+}
 </script>
 </body>
 </html>
